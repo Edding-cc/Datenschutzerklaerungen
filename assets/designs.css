@@ -1,0 +1,82 @@
+/* edding – Designs Holo, Neutral und Metro für die Datenschutzerklärungen.
+   Die Klassen auf <html> setzt assets/design.js (identisch in allen edding-Repos).
+   Die Seiten bringen ihre eigenen Variablen mit (--bg, --text, ...); hier werden sie je Design überschrieben.
+   Schriften kommen vom System, es wird nichts von fremden Servern nachgeladen. */
+
+/* Holo-Grundfarben als Rückfall, falls design.js (noch) fehlt; design.js überschreibt sie am <html> */
+:root{--h-hc:#7cf7ff;--h-hp:#ff7ad9;--h-hg:#ffe27a;--h-hv:#8a7dff;--h-hv2:#c9b8ff;--h-hp2:#ff9ee4;--h-hl:#9cf9ff;--h-hi:#120f2b;--h-hi2:#2a2468;--h-hi3:#1d1a4a;--h-hs:#1b1740;--h-hs2:#262158;--h-hs3:#221d4c;--h-hs4:#17133a;--h-hb:#36306e;--h-hsoft:#2f2a6e;--h-hcard:#2b2570;--h-ht:#eef0ff;--h-ht2:#d9dbff;--h-hm:#a5a8d6;--h-hf:#7c7eb3;--h-tt1:#2449c9;--h-tg1:#5aa2ff;--h-tt2:#5a3d0a;--h-tg2:#ffd257;--h-tt3:#8f1569;--h-tg3:#ff6fd0;--h-tt4:#11663f;--h-tg4:#45e59a;--h-tt5:#0f5e6b;--h-tg5:#4fe3f0;--h-tt6:#4a24a8;--h-tg6:#a88bff;--h-l1:#5b3dff;--h-l2:#ff3fb8;--h-l3:#1fd6e6;--h-hc-rgb:124,247,255;--h-hp-rgb:255,122,217;--h-hg-rgb:255,226,122;--h-hv-rgb:138,125,255;--h-hi-rgb:18,15,43;--h-hm-rgb:165,168,214;--h-hs-rgb:27,23,64}
+body, .lang-btn { font-family: system-ui, -apple-system, "Segoe UI", "Segoe WP", Roboto, sans-serif; }
+
+/* Rücklink in der Kopfleiste */
+.backlink { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px; text-decoration: none; color: var(--text-muted); font-weight: 700; font-size: .9rem; }
+.backlink svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.backlink:hover { color: var(--accent); }
+.header-start { display: flex; align-items: center; min-width: 0; }
+.design-box { margin: 10px auto 0; max-width: 780px; padding: 0 14px; text-align: center; font-size: .8rem; color: var(--text-muted); }
+.design-box .ui-switch { margin-top: 8px; }
+.ui-switch { display: inline-flex; border: 1.5px solid var(--border); border-radius: 100px; overflow: hidden; background: var(--bg-inner); }
+.ui-switch button { border: 0; background: none; color: var(--text); padding: 6px 14px; cursor: pointer; font: inherit; font-weight: 700; }
+.ui-switch button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent, #fff); }
+.ui-std { font-weight: 400; opacity: .7; }
+.ui-note { margin: 8px 0 0; }
+
+/* Farben kommen zentral aus design.js (Akzentfarbe, Hell/Dunkel; eingestellt auf der edding-Startseite) */
+html.d-neutral body[data-theme], html.d-metro body[data-theme], html.d-holo body[data-theme] {
+  --accent: var(--ui-ac); --accent-bg: rgba(var(--ui-ac-rgb), .12); --accent-border: rgba(var(--ui-ac-rgb), .32);
+  --bg: var(--ui-bg); --bg-card: var(--ui-sf); --bg-inner: var(--ui-sf2); --bg-tag: var(--ui-bd);
+  --text: var(--ui-tx); --text-muted: var(--ui-mu); --border: var(--ui-bd); }
+html { --on-accent: var(--ui-onac); }
+.theme-btn { display: none !important; }
+a { color: var(--ui-link, inherit); }
+
+/* ---------- Neutral: wie Systemtools ---------- */
+html.d-neutral body[data-theme] { --radius: 16px; --radius-sm: 12px; }
+html.d-neutral .card, html.d-neutral .header { border-width: 1px; }
+html.d-neutral .lang-btn.active { color: var(--ui-onac); }
+
+/* ---------- Holo: Tinte, Glas, Chrom (Farben im Ton der Akzentfarbe) ---------- */
+html.d-holo { background: var(--h-hi); color-scheme: dark; }
+html.d-holo body[data-theme] { --radius: 20px;
+  background: radial-gradient(900px 420px at 50% -180px, var(--h-hi2) 0%, transparent 70%), radial-gradient(700px 420px at 110% 105%, var(--h-hi3) 0%, transparent 60%), var(--h-hi); background-attachment: fixed; }
+html.d-holo .header { background: rgba(var(--h-hi-rgb),.74); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid rgba(255,255,255,.08); }
+html.d-holo .header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--h-hc-rgb),.55), rgba(var(--h-hp-rgb),.55), transparent); }
+html.d-holo .header-brand { color: transparent; background: linear-gradient(180deg, #fff 0%, var(--h-ht) 35%, #a9acdf 55%, #e3e6ff 80%, #fff 100%); -webkit-background-clip: text; background-clip: text; }
+html.d-holo .hero h1 { font-weight: 900; letter-spacing: -.03em; color: transparent;
+  background: linear-gradient(180deg, #fff 0%, var(--h-ht) 30%, #b9bcec 48%, #5d5f9e 52%, #d7dbff 72%, #fff 100%); -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 12px 30px rgba(var(--h-hc-rgb),.16)); }
+/* Verlaufsschrift wird nur im Kasten gemalt: Polster für Unterlängen, Layout bleibt gleich */
+html.d-holo .hero h1, html.d-holo .header-brand { padding-bottom: .2em; margin-bottom: -.2em; }
+html.d-holo .card { border: 1px solid transparent;
+  background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.015)) padding-box, linear-gradient(var(--h-hs), var(--h-hs)) padding-box,
+    linear-gradient(140deg, rgba(var(--h-hc-rgb),.34), rgba(255,255,255,.06) 38%, rgba(var(--h-hp-rgb),.28)) border-box;
+  box-shadow: 0 18px 40px -28px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.07); }
+html.d-holo .lang-btn.active, html.d-holo .ui-switch button[aria-pressed="true"] { background: linear-gradient(100deg, var(--h-hc), var(--h-hv2) 50%, var(--h-hp2)); color: var(--h-hi); box-shadow: 0 0 16px -4px rgba(var(--h-hc-rgb),.7); }
+html.d-holo .lang-toggle, html.d-holo .ui-switch { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); }
+html.d-holo .ui-switch { padding: 3px; gap: 2px; }
+html.d-holo .ui-switch button { border-radius: 100px; }
+html.d-holo footer { border-top-color: rgba(255,255,255,.08); }
+
+/* ---------- Metro: Windows Phone 8.1 ---------- */
+html.d-metro body[data-theme] { --radius: 0px; --radius-sm: 0px; --pill: 0px; --accent-bg: transparent; font-family: "Segoe UI", "Segoe WP", Tahoma, sans-serif; }
+html.d-metro .card { border: 0; }
+html.d-metro .header { border-bottom: 0; background: var(--bg); }
+html.d-metro .header-brand { color: var(--text-muted); font-weight: 300; text-transform: lowercase; }
+html.d-metro .hero { text-align: left; }
+html.d-metro .hero h1, html.d-metro .card h2 { font-family: "Segoe UI Light", "Segoe WP Light", "Segoe UI", sans-serif; font-weight: 200; text-transform: lowercase; letter-spacing: 0; }
+html.d-metro .hero h1 { font-size: 3rem; font-size: clamp(2rem, 10vw, 3rem); line-height: 1.05; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
+html.d-metro .lang-toggle, html.d-metro .ui-switch { border: 0; background: none; padding: 0; gap: 8px; overflow: visible; }
+html.d-metro .lang-btn, html.d-metro .ui-switch button { border: 2px solid var(--text); border-radius: 0; text-transform: lowercase; color: var(--text); }
+html.d-metro .lang-btn.active, html.d-metro .ui-switch button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--ui-onac); }
+html.d-metro .ui-std { display: none; }
+/* Metro am Computer: über die ganze Breite */
+@media (min-width: 900px) {
+  html.d-metro:not(.dev-legacy) main, html.d-metro:not(.dev-legacy) .partner, html.d-metro:not(.dev-legacy) .design-box { max-width: none; padding-left: 4vw; padding-right: 4vw; }
+  html.d-metro:not(.dev-legacy) .hero h1 { font-size: clamp(3rem, 7vw, 6rem); }
+}
+
+/* ---------- Eindrücken beim Drücken (alle Designs) ---------- */
+.lang-btn, .ui-switch button, .backlink, .file-item a, .partner-link { -webkit-transition: -webkit-transform .12s ease-out; transition: transform .12s ease-out, background-color .2s, color .2s; }
+.lang-btn:active, .ui-switch button:active, .backlink:active { -webkit-transform: scale(.93); -ms-transform: scale(.93); transform: scale(.93); }
+.file-item a:active { -webkit-transform: scale(.98); -ms-transform: scale(.98); transform: scale(.98); }
+
+/* Alte Geräte (IE11) kennen keine CSS-Variablen: Farben setzt dort assets/designs-legacy.js */

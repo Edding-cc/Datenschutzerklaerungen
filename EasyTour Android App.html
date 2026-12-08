@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Datenschutzerklärung – EasyTour</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <script src="assets/design.js"></script>
+  <script src="assets/designs-legacy.js"></script>
   <style>
     /* ── TOKENS ────────────────────────────────────── */
     :root {
@@ -222,19 +222,22 @@
     body.lang-de .en { display: none !important; }
     body.lang-en .de { display: none !important; }
   </style>
+  <link rel="stylesheet" href="assets/designs.css">
 </head>
 
 <body data-theme="dark" class="lang-de">
 
 <!-- ░░ HEADER ░░ -->
 <header class="header">
-  <div class="header-brand">EasyTour</div>
+  <div class="header-start">
+    <a class="backlink" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="de">Übersicht</span><span class="en">Overview</span></a>
+    <div class="header-brand">EasyTour</div>
+  </div>
   <div class="header-controls">
     <div class="lang-toggle">
       <button class="lang-btn active" onclick="setLang('de')">DE</button>
       <button class="lang-btn"        onclick="setLang('en')">EN</button>
     </div>
-    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Farbschema wechseln">🌙</button>
   </div>
 </header>
 
@@ -557,27 +560,19 @@
 </footer>
 
 <script>
-  // ── Detect system color scheme on first load ──
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  document.body.dataset.theme = prefersDark ? 'dark' : 'light';
-  document.getElementById('themeBtn').textContent = prefersDark ? '☀️' : '🌙';
+  /* ES5, damit die Seite auch im IE11 (Windows Phone 8.1) läuft. Hell/Dunkel kommt zentral aus design.js. */
+  function syncTheme() { document.body.setAttribute('data-theme', UI.dark ? 'dark' : 'light'); }
+  syncTheme(); UI.on(syncTheme);
 
-  function toggleTheme() {
-    const dark = document.body.dataset.theme === 'dark';
-    document.body.dataset.theme = dark ? 'light' : 'dark';
-    document.getElementById('themeBtn').textContent = dark ? '🌙' : '☀️';
-  }
 
   function setLang(lang) {
-    document.body.classList.remove('lang-de', 'lang-en');
-    document.body.classList.add('lang-' + lang);
+    document.body.className = document.body.className.replace(/\s*lang-(de|en)/g, '') + ' lang-' + lang;
     document.documentElement.lang = lang;
-    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
-    // Update title
-    document.title = lang === 'de'
-      ? 'Datenschutzerklärung – EasyTour'
-      : 'Privacy Policy – EasyTour';
+    var btns = document.querySelectorAll('.lang-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].className = 'lang-btn' + (btns[i].getAttribute('onclick').indexOf("'" + lang + "'") >= 0 ? ' active' : '');
+    }
+    document.title = lang === 'de' ? 'Datenschutzerklärung – EasyTour' : 'Privacy Policy – EasyTour';
   }
 </script>
 </body>
