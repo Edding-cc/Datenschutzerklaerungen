@@ -44,6 +44,8 @@ html.d-holo .header-brand { color: transparent; background: linear-gradient(180d
 html.d-holo .hero h1 { font-weight: 900; letter-spacing: -.03em; color: transparent;
   background: linear-gradient(180deg, #fff 0%, var(--h-ht) 30%, #b9bcec 48%, #5d5f9e 52%, #d7dbff 72%, #fff 100%); -webkit-background-clip: text; background-clip: text;
   filter: drop-shadow(0 12px 30px rgba(var(--h-hc-rgb),.16)); }
+/* Verlaufsschrift wird nur im Kasten gemalt: Polster für Unterlängen, Layout bleibt gleich */
+html.d-holo .hero h1, html.d-holo .header-brand { padding-bottom: .2em; margin-bottom: -.2em; }
 html.d-holo .card { border: 1px solid transparent;
   background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.015)) padding-box, linear-gradient(var(--h-hs), var(--h-hs)) padding-box,
     linear-gradient(140deg, rgba(var(--h-hc-rgb),.34), rgba(255,255,255,.06) 38%, rgba(var(--h-hp-rgb),.28)) border-box;
