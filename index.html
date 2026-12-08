@@ -4,9 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Datenschutzerklärungen – Nathan Geiger</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <script src="assets/design.js"></script>
   <style>
     :root {
       --accent:        #F5BF2A;
@@ -249,12 +248,16 @@
       font-size: .8rem; font-weight: 600;
     }
   </style>
+  <link rel="stylesheet" href="assets/designs.css">
 </head>
 
 <body data-theme="dark" class="lang-de">
 
 <header class="header">
-  <div class="header-brand">Edding</div>
+  <div class="header-start">
+    <a class="backlink" id="homeLink" href="/" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="de">Startseite</span><span class="en">Home</span></a>
+    <div class="header-brand">Edding</div>
+  </div>
   <div style="display:flex;align-items:center;gap:8px;">
     <div class="lang-toggle">
       <button class="lang-btn active" onclick="setLang('de')">DE</button>
@@ -291,109 +294,99 @@
   </a>
 </section>
 
+<div class="design-box"><span class="de">Design</span><span class="en">Design</span><br><span id="design"></span></div>
+
 <footer>
   <span class="de">Edding · Datenschutzerklärungen · edding-cc / Datenschutzerklaerungen</span>
   <span class="en">Edding · Privacy Policies · edding-cc / Datenschutzerklaerungen</span>
 </footer>
 
 <script>
-  const OWNER = 'edding-cc';
-  const REPO  = 'Datenschutzerklaerungen';
-  const PATH  = '';
-  const THIS  = 'index.html';
-  const BASE  = `https://${OWNER}.github.io/${REPO}/`;
+  /* ES5, damit die Seite auch im IE11 (Windows Phone 8.1) läuft */
+  var OWNER = 'edding-cc', REPO = 'Datenschutzerklaerungen', THIS = 'index.html';
+  var listEl = document.getElementById('file-list');
+  var statusEl = document.getElementById('status');
 
-  const listEl   = document.getElementById('file-list');
-  const statusEl = document.getElementById('status');
+  UI.switcher(document.getElementById('design'), { compact: true });
+  // Auf dem edding-Server: zurück zur Startseite
+  if (UI.onServer) { document.getElementById('homeLink').style.display = ''; }
 
-  // Theme
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  document.body.dataset.theme = prefersDark ? 'dark' : 'light';
-  document.getElementById('themeBtn').textContent = prefersDark ? '☀️' : '🌙';
+  // Hell/Dunkel: Holo ist immer dunkel, alte Geräte auch, sonst wie das System
+  var startDark = UI.design === 'holo' || UI.dark;
+  document.body.setAttribute('data-theme', startDark ? 'dark' : 'light');
+  document.getElementById('themeBtn').innerHTML = startDark ? '☀️' : '🌙';
 
   function setLang(lang) {
-    document.body.classList.remove('lang-de', 'lang-en');
-    document.body.classList.add('lang-' + lang);
+    document.body.className = document.body.className.replace(/\s*lang-(de|en)/g, '') + ' lang-' + lang;
     document.documentElement.lang = lang;
-    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
-    document.title = lang === 'de'
-      ? 'Datenschutzerklärungen – Nathan Geiger'
-      : 'Privacy Policies – Nathan Geiger';
+    var btns = document.querySelectorAll('.lang-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].className = 'lang-btn' + (btns[i].getAttribute('onclick').indexOf("'" + lang + "'") >= 0 ? ' active' : '');
+    }
+    document.title = lang === 'de' ? 'Datenschutzerklärungen – Nathan Geiger' : 'Privacy Policies – Nathan Geiger';
   }
 
   function toggleTheme() {
-    const dark = document.body.dataset.theme === 'dark';
-    document.body.dataset.theme = dark ? 'light' : 'dark';
-    document.getElementById('themeBtn').textContent = dark ? '🌙' : '☀️';
+    var dark = document.body.getAttribute('data-theme') === 'dark';
+    document.body.setAttribute('data-theme', dark ? 'light' : 'dark');
+    document.getElementById('themeBtn').innerHTML = dark ? '🌙' : '☀️';
   }
 
-  function stripExt(name) {
-    return name.replace(/\.html?$/i, '');
-  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
 
   function skeletons(n) {
-    listEl.innerHTML = '';
-    const widths = [140, 190, 160, 175, 150];
-    for (let i = 0; i < n; i++) {
-      const li = document.createElement('li');
-      li.className = 'sk-item';
-      li.innerHTML = `<div class="sk-bar" style="width:1.5rem"></div><div class="sk-bar" style="width:${widths[i % widths.length]}px"></div>`;
-      listEl.appendChild(li);
+    var widths = [140, 190, 160, 175, 150], h = '';
+    for (var i = 0; i < n; i++) {
+      h += '<li class="sk-item"><div class="sk-bar" style="width:1.5rem"></div><div class="sk-bar" style="width:' + widths[i % widths.length] + 'px"></div></li>';
     }
+    listEl.innerHTML = h;
   }
 
-  async function load() {
+  function fail(msg) {
+    listEl.innerHTML = '';
+    statusEl.innerHTML = '<span class="de">' + esc(msg) + '</span><span class="en">' + esc(msg) + '</span>';
+    statusEl.className = 'error';
+  }
+
+  // Dateiliste über die GitHub-Schnittstelle; die Links zeigen auf dieselbe Adresse, von der diese Seite kommt
+  function load() {
     skeletons(5);
-    try {
-      const res = await fetch(
-        `https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`,
-        { headers: { Accept: 'application/vnd.github.v3+json' } }
-      );
-
-      if (!res.ok) {
-        const rem = res.headers.get('X-RateLimit-Remaining');
-        if (res.status === 403 && rem === '0')
-          throw new Error('GitHub API Rate-Limit erreicht (60/h) – bitte später versuchen.');
-        if (res.status === 404)
-          throw new Error('Repository nicht gefunden oder privat.');
-        throw new Error(`GitHub API Fehler: ${res.status}`);
+    var x = new XMLHttpRequest();
+    x.open('GET', 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/', true);
+    x.setRequestHeader('Accept', 'application/vnd.github.v3+json');
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4) { return; }
+      if (x.status !== 200) {
+        if (x.status === 403) { fail('GitHub API Rate-Limit erreicht (60/h) – bitte später versuchen.'); }
+        else if (x.status === 404) { fail('Repository nicht gefunden oder privat.'); }
+        else { fail('GitHub API Fehler: ' + (x.status || 'keine Verbindung')); }
+        return;
       }
-
-      const files = await res.json();
-      const htmls = files
-        .filter(f => f.type === 'file' && /\.html?$/i.test(f.name) && f.name.toLowerCase() !== THIS)
-        .sort((a, b) => a.name.localeCompare(b.name, 'de'));
-
-      listEl.innerHTML = '';
-
+      var files = [];
+      try { files = JSON.parse(x.responseText); } catch (e) { fail('Antwort der GitHub API nicht lesbar.'); return; }
+      var htmls = [];
+      for (var i = 0; i < files.length; i++) {
+        var f = files[i];
+        if (f.type === 'file' && /\.html?$/i.test(f.name) && f.name.toLowerCase() !== THIS) { htmls.push(f); }
+      }
+      htmls.sort(function (a, b) { return a.name.localeCompare(b.name, 'de'); });
       if (!htmls.length) {
+        listEl.innerHTML = '';
         statusEl.innerHTML = '<span class="de">Keine Datenschutzerklärungen gefunden.</span><span class="en">No privacy policies found.</span>';
         return;
       }
-
-      const de = `${htmls.length} Datenschutzerklärung${htmls.length !== 1 ? 'en' : ''} verfügbar`;
-      const en = `${htmls.length} privacy polic${htmls.length !== 1 ? 'ies' : 'y'} available`;
-      statusEl.innerHTML = `<span class="de">${de}</span><span class="en">${en}</span>`;
-
-      htmls.forEach((file, i) => {
-        const li = document.createElement('li');
-        li.className = 'file-item';
-        const label = stripExt(file.name);
-        li.innerHTML = `
-          <a href="${BASE}${file.name}">
-            <span class="doc-num">${String(i + 1).padStart(2, '0')}</span>
-            <span class="doc-name">${label}</span>
-            <span class="doc-arrow">→</span>
-          </a>`;
-        listEl.appendChild(li);
-      });
-
-    } catch (err) {
-      listEl.innerHTML = '';
-      statusEl.innerHTML = `<span class="de">${err.message}</span><span class="en">${err.message}</span>`;
-      statusEl.className = 'error';
-    }
+      var n = htmls.length;
+      statusEl.innerHTML = '<span class="de">' + n + ' Datenschutzerklärung' + (n !== 1 ? 'en' : '') + ' verfügbar</span>' +
+        '<span class="en">' + n + ' privacy polic' + (n !== 1 ? 'ies' : 'y') + ' available</span>';
+      var h = '';
+      for (var k = 0; k < n; k++) {
+        h += '<li class="file-item"><a href="' + encodeURIComponent(htmls[k].name) + '"><span class="doc-num">' + pad2(k + 1) +
+          '</span><span class="doc-name">' + esc(htmls[k].name.replace(/\.html?$/i, '')) + '</span><span class="doc-arrow">→</span></a></li>';
+      }
+      listEl.innerHTML = h;
+    };
+    x.send();
   }
 
   load();

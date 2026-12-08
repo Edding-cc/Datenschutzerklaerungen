@@ -1,0 +1,84 @@
+/* edding – Designs Holo, Neutral und Metro für die Datenschutzerklärungen.
+   Die Klassen auf <html> setzt assets/design.js (identisch in allen edding-Repos).
+   Die Seiten bringen ihre eigenen Variablen mit (--bg, --text, ...); hier werden sie je Design überschrieben.
+   Schriften kommen vom System, es wird nichts von fremden Servern nachgeladen. */
+
+body, .lang-btn { font-family: system-ui, -apple-system, "Segoe UI", "Segoe WP", Roboto, sans-serif; }
+
+/* Rücklink in der Kopfleiste */
+.backlink { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px; text-decoration: none; color: var(--text-muted); font-weight: 700; font-size: .9rem; }
+.backlink svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.backlink:hover { color: var(--accent); }
+.header-start { display: flex; align-items: center; min-width: 0; }
+.design-box { margin: 10px auto 0; max-width: 780px; padding: 0 14px; text-align: center; font-size: .8rem; color: var(--text-muted); }
+.design-box .ui-switch { margin-top: 8px; }
+.ui-switch { display: inline-flex; border: 1.5px solid var(--border); border-radius: 100px; overflow: hidden; background: var(--bg-inner); }
+.ui-switch button { border: 0; background: none; color: var(--text); padding: 6px 14px; cursor: pointer; font: inherit; font-weight: 700; }
+.ui-switch button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent, #fff); }
+.ui-std { font-weight: 400; opacity: .7; }
+.ui-note { margin: 8px 0 0; }
+
+/* ---------- Neutral: wie Systemtools ---------- */
+html.d-neutral { --on-accent: #fff; }
+html.d-neutral body[data-theme] { --accent: #1F3A5F; --accent-bg: rgba(31,58,95,.1); --accent-border: rgba(31,58,95,.3); --radius: 16px; --radius-sm: 12px; }
+html.d-neutral body[data-theme="light"] { --bg: #f5f6f8; --bg-card: #ffffff; --bg-inner: #eef0f3; --bg-tag: #e4e7eb; --text: #1a1c1f; --text-muted: #5d636b; --border: #dde1e6; }
+html.d-neutral body[data-theme="dark"] { --accent: #93b3dc; --accent-bg: rgba(147,179,220,.14); --accent-border: rgba(147,179,220,.35);
+  --bg: #111316; --bg-card: #1b1e22; --bg-inner: #24282d; --bg-tag: #30353b; --text: #e6e8eb; --text-muted: #9aa1aa; --border: #30353b; }
+html.d-neutral body[data-theme="dark"] .ui-switch button[aria-pressed="true"], html.d-neutral body[data-theme="dark"] .lang-btn.active { color: #111; }
+html.d-neutral .card, html.d-neutral .header { border-width: 1px; }
+html.d-neutral .lang-btn.active { color: #fff; }
+
+/* ---------- Holo: Tintenblau, Glas, Chrom ---------- */
+html.d-holo { background: #120f2b; color-scheme: dark; --on-accent: #120f2b; }
+html.d-holo body[data-theme] { --accent: #7cf7ff; --accent-bg: rgba(124,247,255,.1); --accent-border: rgba(124,247,255,.3);
+  --bg: #120f2b; --bg-card: #1b1740; --bg-inner: #221d4c; --bg-tag: #2f2a6e; --text: #eef0ff; --text-muted: #a5a8d6; --border: #36306e; --radius: 20px;
+  background: radial-gradient(900px 420px at 50% -180px, #2a2468 0%, transparent 70%), radial-gradient(700px 420px at 110% 105%, #1d1a4a 0%, transparent 60%), #120f2b; background-attachment: fixed; }
+html.d-holo .theme-btn { display: none !important; }
+html.d-holo .header { background: rgba(18,15,43,.74); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid rgba(255,255,255,.08); }
+html.d-holo .header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, rgba(124,247,255,.55), rgba(255,122,217,.55), transparent); }
+html.d-holo .header-brand { color: transparent; background: linear-gradient(180deg, #fff 0%, #eef0ff 35%, #a9acdf 55%, #e3e6ff 80%, #fff 100%); -webkit-background-clip: text; background-clip: text; }
+html.d-holo .hero h1 { font-weight: 900; letter-spacing: -.03em; color: transparent;
+  background: linear-gradient(180deg, #fff 0%, #eef0ff 30%, #b9bcec 48%, #5d5f9e 52%, #d7dbff 72%, #fff 100%); -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 12px 30px rgba(124,247,255,.16)); }
+html.d-holo .card { border: 1px solid transparent;
+  background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.015)) padding-box, linear-gradient(#1b1740, #1b1740) padding-box,
+    linear-gradient(140deg, rgba(124,247,255,.34), rgba(255,255,255,.06) 38%, rgba(255,122,217,.28)) border-box;
+  box-shadow: 0 18px 40px -28px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.07); }
+html.d-holo .lang-btn.active, html.d-holo .ui-switch button[aria-pressed="true"] { background: linear-gradient(100deg, #7cf7ff, #c9b8ff 50%, #ff9ee4); color: #120f2b; box-shadow: 0 0 16px -4px rgba(124,247,255,.7); }
+html.d-holo .lang-toggle, html.d-holo .ui-switch { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); }
+html.d-holo .ui-switch { padding: 3px; gap: 2px; }
+html.d-holo .ui-switch button { border-radius: 100px; }
+html.d-holo footer { border-top-color: rgba(255,255,255,.08); }
+
+/* ---------- Metro: Windows Phone 8.1 ---------- */
+html.d-metro { --on-accent: #fff; }
+html.d-metro body[data-theme] { --accent: #1BA1E2; --accent-bg: transparent; --accent-border: #1BA1E2; --radius: 0px; --radius-sm: 0px; --pill: 0px;
+  font-family: "Segoe UI", "Segoe WP", Tahoma, sans-serif; }
+html.d-metro body[data-theme="dark"] { --bg: #000; --bg-card: #1f1f1f; --bg-inner: #000; --bg-tag: #333; --text: #fff; --text-muted: #a6a6a6; --border: #333; }
+html.d-metro body[data-theme="light"] { --bg: #fff; --bg-card: #f0f0f0; --bg-inner: #fff; --bg-tag: #ddd; --text: #000; --text-muted: #666; --border: #ccc; }
+html.d-metro .card { border: 0; }
+html.d-metro .header { border-bottom: 0; background: var(--bg); }
+html.d-metro .header-brand { color: var(--text-muted); font-weight: 300; text-transform: lowercase; }
+html.d-metro .hero { text-align: left; }
+html.d-metro .hero h1, html.d-metro .card h2 { font-family: "Segoe UI Light", "Segoe WP Light", "Segoe UI", sans-serif; font-weight: 200; text-transform: lowercase; letter-spacing: 0; }
+html.d-metro .hero h1 { font-size: 3rem; font-size: clamp(2rem, 10vw, 3rem); line-height: 1.05; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
+html.d-metro .lang-toggle, html.d-metro .ui-switch { border: 0; background: none; padding: 0; gap: 8px; overflow: visible; }
+html.d-metro .lang-btn, html.d-metro .ui-switch button { border: 2px solid var(--text); border-radius: 0; text-transform: lowercase; color: var(--text); }
+html.d-metro .lang-btn.active, html.d-metro .ui-switch button[aria-pressed="true"] { background: #1BA1E2; border-color: #1BA1E2; color: #fff; }
+html.d-metro .theme-btn { border-radius: 0; }
+html.d-metro .ui-std { display: none; }
+
+/* ---------- Alte Geräte (IE11): keine CSS-Variablen, daher feste Farben ---------- */
+html.dev-legacy body { background: #111316; color: #e6e8eb; font-family: "Segoe UI", "Segoe WP", sans-serif; }
+html.dev-legacy .header, html.dev-legacy .card { background: #1b1e22; border-color: #30353b; border-style: solid; }
+html.dev-legacy a, html.dev-legacy .file-item a, html.dev-legacy .tp-name { color: #e6e8eb; }
+html.dev-legacy .eyebrow, html.dev-legacy .hero-sub, html.dev-legacy #status, html.dev-legacy footer, html.dev-legacy .backlink, html.dev-legacy .partner-eyebrow,
+html.dev-legacy .tp-desc, html.dev-legacy .card p, html.dev-legacy .card li, html.dev-legacy .design-box { color: #b8bec6; }
+html.dev-legacy .header-brand, html.dev-legacy .card h2 { color: #93b3dc; }
+html.dev-legacy .lang-btn, html.dev-legacy .ui-switch button { background: #24282d; color: #e6e8eb; border: 1px solid #30353b; padding: 4px 12px; }
+html.dev-legacy .lang-btn.active, html.dev-legacy .ui-switch button[aria-pressed="true"] { background: #93b3dc; color: #111; }
+html.dev-legacy .theme-btn { display: none; }
+html.dev-legacy.d-metro body, html.dev-legacy.d-metro .header { background: #000; }
+html.dev-legacy.d-metro .card { background: #1f1f1f; border: 0; }
+html.dev-legacy.d-metro .header-brand, html.dev-legacy.d-metro .card h2 { color: #1ba1e2; }
+html.dev-legacy.d-metro .lang-btn.active, html.dev-legacy.d-metro .ui-switch button[aria-pressed="true"] { background: #1ba1e2; color: #fff; }
