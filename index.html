@@ -6,6 +6,7 @@
   <title>Datenschutzerklärungen – Nathan Geiger</title>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <script src="assets/design.js"></script>
+  <script src="assets/designs-legacy.js"></script>
   <style>
     :root {
       --accent:        #F5BF2A;
@@ -263,7 +264,6 @@
       <button class="lang-btn active" onclick="setLang('de')">DE</button>
       <button class="lang-btn"        onclick="setLang('en')">EN</button>
     </div>
-    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Farbschema wechseln">☀️</button>
   </div>
 </header>
 
@@ -311,10 +311,9 @@
   // Auf dem edding-Server: zurück zur Startseite
   if (UI.onServer) { document.getElementById('homeLink').style.display = ''; }
 
-  // Hell/Dunkel: Holo ist immer dunkel, alte Geräte auch, sonst wie das System
-  var startDark = UI.design === 'holo' || UI.dark;
-  document.body.setAttribute('data-theme', startDark ? 'dark' : 'light');
-  document.getElementById('themeBtn').innerHTML = startDark ? '☀️' : '🌙';
+  // Hell/Dunkel kommt zentral aus design.js (eingestellt auf der edding-Startseite)
+  function syncTheme() { document.body.setAttribute('data-theme', UI.dark ? 'dark' : 'light'); }
+  syncTheme(); UI.on(syncTheme);
 
   function setLang(lang) {
     document.body.className = document.body.className.replace(/\s*lang-(de|en)/g, '') + ' lang-' + lang;
@@ -326,11 +325,6 @@
     document.title = lang === 'de' ? 'Datenschutzerklärungen – Nathan Geiger' : 'Privacy Policies – Nathan Geiger';
   }
 
-  function toggleTheme() {
-    var dark = document.body.getAttribute('data-theme') === 'dark';
-    document.body.setAttribute('data-theme', dark ? 'light' : 'dark');
-    document.getElementById('themeBtn').innerHTML = dark ? '🌙' : '☀️';
-  }
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function pad2(n) { return n < 10 ? '0' + n : String(n); }
