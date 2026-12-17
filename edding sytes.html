@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Datenschutz – edding</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script src="assets/design.js"></script>
+<script src="assets/site-pal.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="page">
+  <header class="sitebar" id="sitebar" style="display:none">
+    <a class="back" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Startseite</a>
+    <a class="brand" href="/">edding</a>
+  </header>
+  <div class="title">
+    <h1>Datenschutz</h1>
+    <p class="sub">Welche Daten beim Besuch dieser Seite entstehen, wofür, und wie lange sie bleiben.</p>
+  </div>
+  <main>
+    <section class="board doc">
+      <h2>Kurz gesagt</h2>
+      <ul>
+        <li>Kein Tracking, keine Analyse-Dienste, keine Werbung, keine eingebundenen Schriftarten oder Skripte von fremden Servern.</li>
+        <li>Der Server steht bei mir zu Hause in Deutschland. Es gibt keinen Hosting-Anbieter, der Daten mitliest.</li>
+        <li>Was du in den Apps einstellst oder eingibst, bleibt in deinem Browser. Auf dem Server landen nur Ranglisten-Einträge und Online-Partien, wenn du mitmachst, und Umfrage-Antworten, wenn du teilnimmst.</li>
+      </ul>
+    </section>
+
+    <section class="board doc">
+      <h2>Verantwortlich</h2>
+      <p>Edding, Privatperson<br>E-Mail: <a href="mailto:edding-cc+kontakt@hotmail.com">edding-cc+kontakt@hotmail.com</a></p>
+    </section>
+
+    <section class="board doc">
+      <h2>Beim Aufruf der Seite</h2>
+      <p>Wie jeder Webserver bekommt dieser Server bei jedem Aufruf technisch bedingt deine IP-Adresse, die aufgerufene Adresse, Datum und Uhrzeit, die Kennung deines Browsers und gegebenenfalls die Seite, von der du kommst.</p>
+      <p>Davon wird ein Zugriffsprotokoll geführt, aber mit <b>gekürzter IP-Adresse</b>: Bei IPv4 wird der letzte Block auf 0 gesetzt, bei IPv6 bleiben nur die ersten drei Blöcke. Tritt ein Fehler auf, kann das Fehlerprotokoll die vollständige IP enthalten.</p>
+      <p>Beide Protokolle liegen nur im Arbeitsspeicher des Servers, werden täglich weitergeschoben und sind spätestens nach zwei Tagen gelöscht, bei einem Neustart sofort. Sie gehen nicht in die Sicherungen ein.</p>
+      <p>Damit niemand den Server mit massenhaften Anfragen lahmlegt, zählt der Server kurzfristig im Arbeitsspeicher mit, wie oft eine IP-Adresse anfragt. Dieser Zähler wird nirgends gespeichert.</p>
+      <p>Zweck ist der sichere und stabile Betrieb der Seite, Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO.</p>
+      <h3>Wer gerade online ist</h3>
+      <p>Die Startseite zeigt, wie viele Besucher gerade auf der Seite sind. Dafür meldet sich jede geöffnete Seite etwa alle 10 Sekunden beim Server (im Hintergrund alle 60 Sekunden). Der Server bildet aus IP-Adresse und Browserkennung einen kurzen Prüfwert mit einem zufälligen Schlüssel, der täglich wechselt, und zählt die Prüfwerte der letzten 75 Sekunden. Die IP-Adresse selbst wird dafür nicht gespeichert, der Prüfwert nur im Arbeitsspeicher und nach 75 Sekunden ohne neue Meldung gelöscht. In deinem Browser wird dafür nichts abgelegt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer einfachen, datensparsamen Besucheranzeige).</p>
+      <h3>Verschlüsselung und Adresse</h3>
+      <p>Die Verbindung ist per HTTPS verschlüsselt, das Zertifikat stammt von Let’s Encrypt. Dabei werden keine Daten über dich an Let’s Encrypt übermittelt. Den Namen <span class="mono">edding.sytes.net</span> löst der Dienst No-IP auf. Dort kommt nur die Anfrage des Namensservers an, den dein Gerät nutzt (meist der deines Internetanbieters), nicht dein Seitenaufruf.</p>
+    </section>
+
+    <section class="board doc">
+      <h2>Speicher in deinem Browser</h2>
+      <p>Die Seite merkt sich ein paar Dinge in deinem Browser, damit sie so funktioniert, wie du es eingestellt hast:</p>
+      <ul>
+        <li><b>Cookie „design“</b>: dein gewähltes Design (Holo, Neutral oder Metro), damit der Server die passende Startseite ausliefert. Laufzeit ein Jahr.</li>
+        <li><b>Lokaler Speicher</b>: Akzentfarbe, Hell/Dunkel, Einstellungen und Inhalte der Apps (zum Beispiel Notizen, Spielstände, Favoriten), für Ranglisten dein Nickname und ein zufälliger Geräte-Schlüssel. Diese Daten werden nicht an den Server geschickt, außer beim Eintragen in eine Rangliste.</li>
+        <li><b>Cookie „lbid“</b>: nur wenn du einen Ranglisten-Nickname festlegst. Es enthält denselben zufälligen Geräte-Schlüssel wie der lokale Speicher und stellt deinen Nickname wieder her, falls der Browser den lokalen Speicher löscht (Safari tut das nach einigen Tagen ohne Besuch). Nur für die Ranglisten-Schnittstelle, für Skripte nicht lesbar, Laufzeit bis 400 Tage.</li>
+        <li><b>Cookie „zugang“</b>: nur wenn du einen Zugangscode eingibst. Es enthält die gültigen Codes, damit die freigeschalteten Seiten und Dokumente sichtbar bleiben. Laufzeit 30 Tage; unter <a href="/freigegeben/">Freigegeben</a> kannst du es jederzeit löschen.</li>
+        <li><b>Offline-Speicher</b>: Die App-Sammlungen legen ihre eigenen Dateien im Browser ab, damit sie auch ohne Verbindung laufen.</li>
+      </ul>
+      <p>Das alles ist nötig, um die Funktionen bereitzustellen, die du nutzt (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst es jederzeit über die Einstellungen deines Browsers löschen.</p>
+    </section>
+
+    <section class="board doc">
+      <h2>Ranglisten</h2>
+      <p>Wenn du in einem Spiel ein Ergebnis einträgst, speichert der Server deinen frei gewählten <b>Nickname</b>, das <b>Ergebnis</b> und das <b>Datum</b>. Dazu kommt eine Prüfsumme (Hash) deines Geräte-Schlüssels, damit nur du deinen Nickname weiter nutzen kannst. IP-Adressen werden dabei nicht gespeichert.</p>
+      <p>Willst du deinen Nickname auf einem weiteren Gerät nutzen, erzeugst du in den Einstellungen einen Übertragungscode. Er wird nur als Prüfsumme gespeichert, gilt einmal und verfällt nach 30 Minuten (ein vom Betreiber auf Anfrage erstellter Wiederherstellungscode nach 24 Stunden). Für jedes verbundene Gerät speichert der Server eine weitere Prüfsumme seines Schlüssels.</p>
+      <p>Nickname, Ergebnis und Datum sind öffentlich in den Ranglisten zu sehen. Bitte nimm deshalb keinen echten Namen.</p>
+      <p>Mitmachen ist freiwillig (Art. 6 Abs. 1 lit. a DSGVO). Die Einträge bleiben, bis du ihre Löschung verlangst. Schreib dazu eine E-Mail mit deinem Nickname.</p>
+    </section>
+
+    <section class="board doc">
+      <h2>Online-Spiele</h2>
+      <p>Spielst du ein Zweierspiel „gegen Zufall“ oder „gegen Freund mit Code“, läuft die Partie über den Server. Dafür braucht es einen Ranglisten-Nickname. Gespeichert werden für die Partie: welche Nicknames spielen (zwei, bei manchen Spielen bis zu vier; freie Plätze kann der Computer übernehmen), das Spiel, die Züge und bei Würfelspielen die Würfe, die der Server auswürfelt (bei Schiffe versenken auch die Aufstellung der Flotten, die nur der Server kennt), der Spielcode, wann jedes Gerät zuletzt nachgefragt hat (damit erkannt wird, ob jemand das Spiel verlassen hat) und das Ergebnis. IP-Adressen werden dabei nicht gespeichert. Diese Partiedaten löscht der Server nach einem Tag.</p>
+      <p>Während du „gegen Zufall“ einen Gegner suchst, sehen andere Besucher der Seite einen kurzen Hinweis mit deinem Nickname und dem Spiel, damit sie mitspielen können. Diese Hinweise lassen sich in den Design-Einstellungen abschalten; das wird nur in deinem Browser gespeichert. Welche Hinweise schon gezeigt wurden, merkt sich nur der geöffnete Tab, bis er geschlossen wird.</p>
+      <p>Wer den Code einer offenen Runde kennt, kann ihn auch auf der Startseite eingeben und sieht dann vor dem Beitreten, welches Spiel es ist und welche Nicknames schon dabei sind.</p>
+      <p>Dein Gegner sieht deinen Nickname, deine Wertung und ob du gerade verbunden bist. Der QR-Code zum Beitreten wird in deinem Browser erzeugt, ohne fremden Dienst.</p>
+      <p>Pro Spiel führt der Server eine <b>Wertung</b> (Elo-Punkte, Anzahl Siege, Unentschieden und Niederlagen) zu deinem Nickname. Runden mit mehr als zwei Spielern oder mit Computer-Plätzen werden nicht gewertet. Die Wertung ist öffentlich in den Ranglisten unter „Online-Wertung“ zu sehen und bleibt, bis du die Löschung deines Nickname verlangst; dann wird sie mitgelöscht.</p>
+      <p><b>Werwolf:</b> Für eine Runde speichert der Server die Nicknames der Mitspieler, wann jedes Gerät zuletzt nachgefragt hat, die Einstellungen, die geheim verteilten Rollen, alle Spielzüge und – im Online-Modus – die Chat-Nachrichten. Nach Spielende sehen alle Mitspieler als Rückblick den ganzen Verlauf einschließlich des Werwolf-Chats. Runde und Chat löscht der Server einen Tag nach der letzten Aktivität. Bei „Spielleiter-Hilfe“ bleibt alles auf dem einen Gerät.</p>
+      <p>Grundlage ist Art. 6 Abs. 1 lit. b DSGVO, weil du die Partie selbst startest; die öffentliche Wertung beruht wie die Ranglisten auf deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Spiele gegen das Gerät oder zu zweit am selben Gerät bleiben vollständig in deinem Browser.</p>
+    </section>
+
+    <section class="board doc">
+      <h2>Seiten, Dokumente und Zugangscodes</h2>
+      <p>Einige Seiten und Dokumente sind nur mit einem Zugangscode sichtbar. Gibst du einen Code ein, prüft der Server ihn und merkt ihn sich im Cookie „zugang“ in deinem Browser. Der Server speichert dabei nicht, wer welchen Code eingegeben hat. Falsche Eingaben werden nur kurz im Arbeitsspeicher gezählt, um Durchprobieren zu bremsen.</p>
+      <p>Rechtsgrundlage ist, dass du die Funktion selbst nutzt (§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. f DSGVO).</p>
+    </section>
+
+    <section class="board doc">
+      <h2>Umfragen</h2>
+      <p>Die Umfragen laufen mit der Software LimeSurvey auf diesem Server. Gespeichert werden deine Antworten. Während du teilnimmst, setzt LimeSurvey ein Sitzungs-Cookie, das mit dem Schließen des Browsers verfällt.</p>
+      <p>Deine IP-Adresse wird in Umfragen nicht gespeichert, außer eine Umfrage weist ausdrücklich darauf hin. Wofür eine Umfrage gedacht ist, ob sie anonym ist und wann die Antworten gelöscht werden, steht zu Beginn der jeweiligen Umfrage.</p>
+      <p>Die Teilnahme ist freiwillig. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du jederzeit per E-Mail widerrufen kannst.</p>
+    </section>
+
+    <section class="board doc">
+      <h2>Werkzeuge, die fremde Dienste nutzen</h2>
+      <p>Einige Werkzeuge in den App-Sammlungen brauchen für ihre Funktion einen fremden Dienst. Dein Browser verbindet sich dann direkt mit diesem Dienst, und der Anbieter sieht deine IP-Adresse und Browserdaten. Die Verbindung entsteht <b>erst, wenn du die Funktion startest</b>:</p>
+      <ul>
+        <li><b>Speedtest</b> und <b>Netzwerk → Öffentliche Adresse</b>: Cloudflare und Measurement Lab (M-Lab).</li>
+        <li><b>Transkription</b>: Die Programmbibliothek kommt von jsDelivr, das Sprachmodell von Hugging Face. Deine Aufnahme selbst wird nur in deinem Browser verarbeitet und nicht hochgeladen.</li>
+        <li><b>Social</b>: Bluesky beziehungsweise die Mastodon-Instanz, die du einstellst.</li>
+        <li><b>Datenvolumen</b>: ein einfacher Link auf pass.telekom.de.</li>
+      </ul>
+      <p>Die Übersicht der <b>Datenschutzerklärungen</b> für meine Apps lädt beim Öffnen ihre Dateiliste von GitHub.</p>
+      <p>Einige dieser Anbieter sitzen in den USA. Rechtsgrundlage ist, dass du die Funktion selbst aufrufst (Art. 6 Abs. 1 lit. a DSGVO). Es gelten jeweils deren Datenschutzbestimmungen.</p>
+    </section>
+
+    <section class="board doc">
+      <h2>Sicherungen</h2>
+      <p>Der Server sichert seinen Datenbestand, also auch Ranglisten und Umfrage-Antworten, auf ein Speichergerät in meinem Heimnetz. Aufbewahrt werden die sechs neuesten Sicherungen. Gelöschte Daten verschwinden dadurch spätestens mit der sechsten folgenden Sicherung auch aus der Sicherung.</p>
+    </section>
+
+    <section class="board doc">
+      <h2>Deine Rechte</h2>
+      <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen (Art. 7 Abs. 3). Eine E-Mail an die Adresse oben genügt.</p>
+      <p>Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).</p>
+      <p class="stand">Stand: Dezember 2026</p>
+    </section>
+  </main>
+  <footer class="sitefoot">
+    <p class="legal"><a id="impLink" href="https://edding.sytes.net/impressum/">Impressum</a><a href="edding%20sytes.html">Datenschutz</a></p>
+    <div><h2>Design</h2><div id="design"></div></div>
+  </footer>
+</div>
+<script>
+UI.switcher(document.getElementById("design"), { compact: true });
+/* Auf dem edding-Server: Zurück zur Startseite und Impressum auf demselben Server; sonst (z. B. GitHub Pages) das Impressum unter edding.sytes.net */
+if (UI.onServer) { document.getElementById("sitebar").style.display = ""; document.getElementById("impLink").href = "/impressum/"; }
+</script>
+</body>
+</html>
