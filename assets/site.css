@@ -1,0 +1,250 @@
+/* edding – gemeinsame Gestaltung der Serverseiten (Startseiten, Ranglisten, Fehlerseiten).
+   Drei Designs über Klassen auf <html> (gesetzt von design.js): d-holo, d-neutral, d-metro.
+   Farben:
+     Neutral und Metro  kommen aus /assets/site-pal.js (UI.css), damit Akzent und Hell/Dunkel auch im IE11 wirken
+     Holo               CSS-Variablen --h-* aus design.js, im Farbton der Akzentfarbe gedreht (nur neue Browser) */
+/* Holo-Grundfarben als Rückfall, falls design.js (noch) fehlt; design.js überschreibt sie am <html> */
+:root{--h-hc:#7cf7ff;--h-hp:#ff7ad9;--h-hg:#ffe27a;--h-hv:#8a7dff;--h-hv2:#c9b8ff;--h-hp2:#ff9ee4;--h-hl:#9cf9ff;--h-hi:#120f2b;--h-hi2:#2a2468;--h-hi3:#1d1a4a;--h-hs:#1b1740;--h-hs2:#262158;--h-hs3:#221d4c;--h-hs4:#17133a;--h-hb:#36306e;--h-hsoft:#2f2a6e;--h-hcard:#2b2570;--h-ht:#eef0ff;--h-ht2:#d9dbff;--h-hm:#a5a8d6;--h-hf:#7c7eb3;--h-tt1:#2449c9;--h-tg1:#5aa2ff;--h-tt2:#5a3d0a;--h-tg2:#ffd257;--h-tt3:#8f1569;--h-tg3:#ff6fd0;--h-tt4:#11663f;--h-tg4:#45e59a;--h-tt5:#0f5e6b;--h-tg5:#4fe3f0;--h-tt6:#4a24a8;--h-tg6:#a88bff;--h-l1:#5b3dff;--h-l2:#ff3fb8;--h-l3:#1fd6e6;--h-hc-rgb:124,247,255;--h-hp-rgb:255,122,217;--h-hg-rgb:255,226,122;--h-hv-rgb:138,125,255;--h-hi-rgb:18,15,43;--h-hm-rgb:165,168,214;--h-hs-rgb:27,23,64}
+@-ms-viewport { width: device-width; }
+* { -webkit-box-sizing: border-box; box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+main, header, footer, nav, section { display: block; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+.page { max-width: 820px; margin: 0 auto; padding: 0 16px 40px; }
+
+/* ---------- Eindrücken beim Antippen (alle Designs) ---------- */
+button, .btn, .ui-sw, .pivot button, .err-actions a, .tool, .lbrow, .more, .sitebar .back { -webkit-transition: -webkit-transform .12s ease-out; transition: transform .12s ease-out, background-color .2s, color .2s, box-shadow .2s, border-color .2s; }
+button:active, .btn:active, .ui-sw:active, .err-actions a:active, .more:active, .sitebar .back:active { -webkit-transform: scale(.94); -ms-transform: scale(.94); transform: scale(.94); }
+.tool:active, .lbrow:active { -webkit-transform: scale(.98); -ms-transform: scale(.98); transform: scale(.98); }
+
+/* ---------- Kopfleiste: zurück + Marke ---------- */
+.sitebar { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; min-height: 56px; }
+.sitebar .back { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; text-decoration: none; padding: 8px 12px 8px 0; font-size: 15px; }
+.sitebar .back svg { width: 22px; height: 22px; margin-right: 4px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sitebar .brand { margin-left: auto; font-weight: 800; letter-spacing: -.02em; text-decoration: none; font-size: 18px; }
+.title h1 { margin: 0; }
+.title .sub { margin: 6px 0 0; }
+
+/* ---------- Pivot / Spielauswahl ---------- */
+.pivot { white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; -ms-overflow-style: none; scrollbar-width: none; margin: 16px -16px 0; padding: 4px 16px 6px; }
+.pivot::-webkit-scrollbar { display: none; }
+.pivot button { cursor: pointer; }
+
+/* ---------- Ranglisten ---------- */
+.board { margin: 18px 0 22px; }
+.board h2 { margin: 0 0 6px; }
+.row { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; padding: 8px 0; }
+.row .r { width: 36px; -ms-flex-negative: 0; flex-shrink: 0; }
+.row .n { -ms-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 10px; }
+.row .v { white-space: nowrap; }
+.row.me .n { font-weight: 700; }
+.msg, .empty { padding: 6px 0; }
+
+/* ---------- Fußleiste, Design-Umschalter und Farbwahl ---------- */
+.sitefoot { margin-top: 40px; padding-top: 18px; font-size: 14px; line-height: 1.6; }
+.sitefoot p { margin: 0 0 8px; max-width: 62ch; }
+.sitefoot h2 { font-size: 14px; margin: 18px 0 8px; }
+.ui-switch { display: inline-block; white-space: nowrap; }
+.ui-switch button { cursor: pointer; border: 0; }
+.ui-note { font-size: 13px; margin: 8px 0 0; max-width: 62ch; }
+.ui-row { margin: 0 0 12px; }
+.ui-lbl { display: block; font-size: 13px; margin: 0 0 6px; }
+.ui-swatches { line-height: 0; }
+.ui-sw { display: inline-block; position: relative; width: 38px; height: 38px; margin: 0 8px 8px 0; padding: 0; border: 0; cursor: pointer; vertical-align: top; overflow: hidden; }
+.ui-sw[aria-pressed="true"]:after { content: ""; position: absolute; left: 14px; top: 9px; width: 8px; height: 15px; border: solid #fff; border-width: 0 3px 3px 0; -ms-transform: rotate(45deg); transform: rotate(45deg); }
+.ui-own { line-height: 38px; text-align: center; font-size: 22px; font-weight: 300; }
+.ui-own input { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.ui-own[aria-pressed="true"] span { display: none; }
+
+/* ---------- Rechtstexte (Impressum, Datenschutz): Abschnitte als .board.doc ---------- */
+.doc { padding-bottom: 14px; }
+.doc h2 { font-size: 19px; margin: 4px 0 10px; }
+.doc h3 { font-size: 16px; margin: 18px 0 6px; }
+.doc p, .doc ul { margin: 0 0 12px; max-width: 68ch; line-height: 1.6; }
+.doc ul { padding-left: 20px; }
+.doc li { margin: 0 0 6px; }
+.doc .mono { font-family: Consolas, "SF Mono", monospace; font-size: .92em; }
+.doc .stand { font-size: 14px; }
+.legal { margin: 6px 0 0; }
+.legal a { display: inline-block; margin: 0 18px 6px 0; }
+
+/* ---------- Eigene Seiten (Inhalt aus dem Editor) und Zugangscode ---------- */
+.userpage { overflow-x: auto; }
+.userpage h1 { font-size: 26px; margin: 8px 0 12px; }
+.userpage h2 { font-size: 21px; } .userpage h3 { font-size: 17px; }
+/* Eigene Seiten: so breit wie im Editor, damit „zentriert“ auf die ganze Kartenbreite wirkt (sonst nur innerhalb von 68ch) */
+.userpage p, .userpage ul, .userpage ol, .userpage div, .userpage figure { max-width: none; }
+.userpage img { max-width: 100%; height: auto; }
+.userpage table { border-collapse: collapse; margin: 0 0 14px; max-width: 100%; }
+.userpage th, .userpage td { padding: 6px 10px; vertical-align: top; text-align: left; }
+.userpage blockquote { margin: 0 0 12px; padding: 4px 0 4px 14px; }
+.userpage pre { overflow-x: auto; padding: 10px 12px; font-size: 14px; }
+.userpage hr { border: 0; height: 1px; margin: 18px 0; }
+.inh-banner { padding: 8px 0; margin: 0; font-weight: 600; }
+.inh-err { font-weight: 600; }
+.inh-code { display: -ms-flexbox; display: flex; -ms-flex-wrap: wrap; flex-wrap: wrap; margin: 4px 0 6px; }
+.inh-code input[type=text] { -ms-flex: 1 1 180px; flex: 1 1 180px; min-width: 0; max-width: 280px; margin: 0 10px 10px 0; padding: 9px 12px; font-size: 17px; letter-spacing: .12em; text-transform: uppercase; border: 1px solid; }
+.inh-code button { margin: 0 0 10px; padding: 9px 18px; border: 0; cursor: pointer; font-weight: 600; }
+html.d-neutral .inh-code input[type=text], html.d-neutral .inh-code button { border-radius: 999px; }
+html.d-metro .inh-code input[type=text] { border-width: 2px; }
+html.d-metro .inh-code button { text-transform: lowercase; }
+.inh-mine { display: inline-block; margin: 2px 0 6px; padding: 8px 16px; font-weight: 600; text-decoration: none; }
+.inh-mine .n { display: inline-block; min-width: 22px; margin-left: 6px; padding: 0 7px; font-size: 13px; text-align: center; }
+html.d-neutral .inh-mine, html.d-neutral .inh-mine .n { border-radius: 999px; }
+html.d-metro .inh-mine { text-transform: lowercase; border: 2px solid; }
+
+/* ---------- Fehlerseiten ---------- */
+.err-code { display: block; }
+.err-actions a { display: inline-block; text-decoration: none; margin: 0 10px 10px 0; }
+
+/* ====================================================================================
+   NEUTRAL – Form und Schrift (Farben: site-pal.js)
+   ==================================================================================== */
+html.d-neutral body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", "Segoe WP", Roboto, sans-serif; }
+html.d-neutral .sitebar { margin: 0 -16px; padding: 0 16px; }
+html.d-neutral .sitebar .back { font-weight: 600; }
+html.d-neutral .title { padding: 22px 0 0; }
+html.d-neutral .title h1 { font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
+html.d-neutral .pivot button { border-radius: 999px; padding: 7px 15px; margin-right: 8px; font-size: 15px; }
+html.d-neutral .pivot button.on { font-weight: 600; }
+html.d-neutral .board { border-radius: 16px; padding: 14px 16px 6px; }
+html.d-neutral .board h2 { font-size: 15px; font-weight: 600; }
+html.d-neutral .row:first-of-type { border-top: 0 !important; }
+html.d-neutral .row .n { font-size: 17px; }
+html.d-neutral .row .v { font-size: 15px; font-family: Consolas, "SF Mono", monospace; }
+html.d-neutral .row.first .r { font-weight: 700; }
+html.d-neutral .ui-switch { border-radius: 999px; overflow: hidden; }
+html.d-neutral .ui-switch button { background: none; padding: 8px 16px; min-height: 40px; }
+html.d-neutral .ui-switch button[aria-pressed="true"] { font-weight: 600; }
+html.d-neutral .ui-sw { border-radius: 50%; }
+html.d-neutral .ui-std { display: none; }
+html.d-neutral .err-code { font-size: 64px; font-weight: 800; line-height: 1; margin-top: 40px; }
+html.d-neutral .err-actions a { border-radius: 999px; padding: 10px 18px; font-weight: 600; }
+
+/* ====================================================================================
+   METRO – Windows Phone 8.1: Segoe in dünnen Schnitten, eckig (Farben: site-pal.js)
+   ==================================================================================== */
+html.d-metro body { font-family: "Segoe UI", "Segoe WP", "Segoe UI Variable Text", Tahoma, sans-serif; }
+html.d-metro .page { max-width: 720px; }
+html.d-metro .sitebar { min-height: 44px; }
+html.d-metro .sitebar .back { font-size: 14px; text-transform: lowercase; }
+html.d-metro .sitebar .brand { font-family: "Segoe UI Light", "Segoe WP Light", "Segoe UI", sans-serif; font-weight: 200; font-size: 16px; letter-spacing: .02em; text-transform: lowercase; }
+html.d-metro .title { overflow: hidden; white-space: nowrap; }
+html.d-metro .title h1 { font-family: "Segoe UI Light", "Segoe WP Light", "Segoe UI Variable Display", "Segoe UI", sans-serif; font-weight: 200; font-size: 72px; line-height: .95; text-transform: lowercase; margin-left: -4px; }
+html.d-metro .title .sub { font-weight: 300; white-space: normal; }
+html.d-metro .errpage .title { white-space: normal; }
+html.d-metro .errpage .title h1 { font-size: 46px; line-height: 1.05; }
+html.d-metro .pivot button { border: 0; background: none; font-size: 26px; font-weight: 300; padding: 0 20px 0 0; text-transform: lowercase; }
+html.d-metro .board h2 { font-size: 17px; font-weight: 400; }
+html.d-metro .row .n { font-size: 20px; font-weight: 300; }
+html.d-metro .sitefoot h2 { font-weight: 400; text-transform: lowercase; font-size: 18px; }
+html.d-metro .ui-switch { white-space: normal; }
+html.d-metro .ui-switch button { padding: 6px 14px; margin: 0 8px 8px 0; min-height: 40px; text-transform: lowercase; }
+html.d-metro .ui-std { display: none; }
+html.d-metro .err-code { font-family: "Segoe UI Light", "Segoe WP Light", "Segoe UI", sans-serif; font-weight: 200; font-size: 120px; line-height: 1; margin-top: 30px; }
+html.d-metro .err-actions a { padding: 8px 16px; text-transform: lowercase; }
+/* Breite Bildschirme: über die ganze Breite, Ranglisten in Spalten (nur neue Browser) */
+@media (min-width: 900px) {
+  html.d-metro:not(.dev-legacy) .page { max-width: none; padding-left: 4vw; padding-right: 4vw; }
+  html.d-metro:not(.dev-legacy) .title h1 { font-size: clamp(96px, 9vw, 150px); }
+  html.d-metro:not(.dev-legacy) .errpage .title h1 { font-size: clamp(56px, 5vw, 90px); }
+  html.d-metro:not(.dev-legacy) .err-code { font-size: clamp(140px, 14vw, 240px); }
+  html.d-metro:not(.dev-legacy) .pivot { margin-left: 0; margin-right: 0; padding-left: 0; }
+  html.d-metro:not(.dev-legacy) .pivot button { font-size: 32px; }
+  html.d-metro:not(.dev-legacy) #main { -webkit-column-width: 340px; column-width: 340px; -webkit-column-gap: 4vw; column-gap: 4vw; }
+  html.d-metro:not(.dev-legacy) .board { -webkit-column-break-inside: avoid; break-inside: avoid; margin-top: 0; padding-top: 18px; }
+  html.d-metro:not(.dev-legacy) .sitefoot { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6vw; }
+  html.d-metro:not(.dev-legacy) .sitefoot > p { grid-column: 1 / -1; }
+}
+
+/* ====================================================================================
+   HOLO – Tinte, Chrom-Schrift, Glas, Regenbogen-Licht (nur neue Browser).
+   Alle Farben aus design.js: --h-hc Cyan, --h-hp Pink, --h-hg Gold, --h-hv Violett, --h-hi Tinte …
+   ==================================================================================== */
+html.d-holo { background: var(--h-hi); color-scheme: dark; }
+html.d-holo body { color: var(--h-ht); min-height: 100vh; font: 16px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: radial-gradient(900px 420px at 50% -160px, var(--h-hi2) 0%, transparent 70%), radial-gradient(700px 400px at 110% 110%, var(--h-hi3) 0%, transparent 60%), var(--h-hi); background-attachment: fixed; }
+html.d-holo body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .3;
+  background-image: radial-gradient(rgba(var(--h-hm-rgb),.2) 1px, transparent 1.2px); background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 60%); mask-image: linear-gradient(to bottom, #000, transparent 60%); }
+html.d-holo .page { max-width: 880px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+html.d-holo .sitebar { position: sticky; top: 0; z-index: 10; margin: 0 -16px; padding: env(safe-area-inset-top) 16px 0;
+  background: rgba(var(--h-hi-rgb),.72); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid rgba(255,255,255,.08); }
+html.d-holo .sitebar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--h-hc-rgb),.55), rgba(var(--h-hp-rgb),.55), transparent); }
+html.d-holo .sitebar .back { color: var(--h-hm); }
+html.d-holo .sitebar .back:hover { color: #fff; }
+html.d-holo .sitebar .brand { font-weight: 900; font-size: 20px; color: transparent;
+  background: linear-gradient(180deg, #fff 0%, var(--h-ht) 35%, #9a9ddc 52%, #d7dbff 75%, #fff 100%); -webkit-background-clip: text; background-clip: text; }
+html.d-holo .title { padding: 34px 0 0; }
+html.d-holo .title h1 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; font-weight: 900; letter-spacing: -.035em; line-height: 1;
+  font-size: clamp(44px, 9vw, 78px); color: transparent;
+  background: linear-gradient(180deg, #fff 0%, var(--h-ht) 30%, #b9bcec 48%, #5d5f9e 52%, #d7dbff 72%, #fff 100%); -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 12px 30px rgba(var(--h-hc-rgb),.16)); }
+html.d-holo .errpage .title h1 { font-size: clamp(34px, 6vw, 56px); }
+/* Verlaufsschrift wird nur im Kasten gemalt: Polster für Unterlängen (g, p, y), Layout bleibt gleich */
+html.d-holo .title h1, html.d-holo .err-code, html.d-holo .sitebar .brand { padding-bottom: .2em; margin-bottom: -.2em; }
+html.d-holo .title .sub { color: var(--h-hm); }
+html.d-holo .pivot { margin-top: 22px; padding-top: 6px; padding-bottom: 10px; }
+html.d-holo .pivot button { position: relative; margin-right: 8px; padding: 8px 16px; border-radius: 999px; font-size: 15px; color: var(--h-ht2);
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+html.d-holo .pivot button.on { color: var(--h-hi); font-weight: 700; border-color: transparent;
+  background: linear-gradient(100deg, var(--h-hc), var(--h-hv2) 50%, var(--h-hp2)); box-shadow: 0 0 22px -4px rgba(var(--h-hc-rgb),.6); }
+@media (hover: hover) { html.d-holo .pivot button:not(.on):hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.22); color: #fff; } }
+html.d-holo .board { position: relative; padding: 16px 18px 8px; border-radius: 20px; isolation: isolate;
+  background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.015)) padding-box,
+              linear-gradient(var(--h-hs4), var(--h-hs4)) padding-box,
+              linear-gradient(140deg, rgba(var(--h-hc-rgb),.35), rgba(255,255,255,.06) 35%, rgba(var(--h-hp-rgb),.3)) border-box;
+  border: 1px solid transparent; box-shadow: 0 24px 50px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.08); }
+html.d-holo .board h2 { font-size: 13.5px; font-weight: 600; letter-spacing: .03em; color: var(--h-hm); }
+html.d-holo .row { border-top: 1px solid rgba(255,255,255,.07); padding: 9px 0; }
+html.d-holo .board h2 + .row, html.d-holo .board h2 + .empty { border-top: 0; }
+html.d-holo .row .r { width: 30px; height: 30px; margin-right: 10px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--h-hm); background: rgba(255,255,255,.05); }
+html.d-holo .row.rk1 .r { color: #3a2a00; background: linear-gradient(160deg, #fff6c4, #ffe27a 45%, #c9961f); box-shadow: 0 0 16px -2px rgba(255,226,122,.7); }
+html.d-holo .row.rk2 .r { color: #26283a; background: linear-gradient(160deg, #fff, #d7dcf2 45%, #8f96b8); box-shadow: 0 0 14px -4px rgba(215,220,242,.6); }
+html.d-holo .row.rk3 .r { color: #3b1d06; background: linear-gradient(160deg, #ffe0c6, #e6a06a 45%, #9c5a2c); box-shadow: 0 0 14px -4px rgba(230,160,106,.6); }
+html.d-holo .row .n { font-size: 17px; }
+html.d-holo .row .v { font-variant-numeric: tabular-nums; color: var(--h-ht2); font-size: 15px; }
+html.d-holo .row.me { margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 12px; background: linear-gradient(90deg, rgba(var(--h-hc-rgb),.14), rgba(var(--h-hp-rgb),.08)); }
+html.d-holo .msg, html.d-holo .empty { color: var(--h-hm); }
+html.d-holo .sitefoot { border-top: 1px solid rgba(255,255,255,.08); color: var(--h-hf); }
+html.d-holo .sitefoot h2, html.d-holo .ui-lbl { color: var(--h-hm); font-weight: 600; }
+html.d-holo .ui-switch { padding: 4px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+html.d-holo .ui-switch button { background: none; color: var(--h-ht2); padding: 7px 15px; border-radius: 999px; min-height: 36px; }
+html.d-holo .ui-switch button[aria-pressed="true"] { color: var(--h-hi); font-weight: 700; background: linear-gradient(100deg, var(--h-hc), var(--h-hv2) 50%, var(--h-hp2)); box-shadow: 0 0 18px -4px rgba(var(--h-hc-rgb),.6); }
+@media (hover: hover) { html.d-holo .ui-switch button[aria-pressed="false"]:hover { background: rgba(255,255,255,.1); color: #fff; } }
+html.d-holo .ui-std { opacity: .7; font-weight: 400; }
+html.d-holo .ui-note { color: var(--h-hf); }
+html.d-holo .ui-sw { border-radius: 50%; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 1px rgba(255,255,255,.12); }
+html.d-holo .ui-sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--h-hi), 0 0 0 4px var(--h-hc), 0 0 18px -2px rgba(var(--h-hc-rgb),.8); }
+html.d-holo .ui-own { color: var(--h-ht); background: conic-gradient(from 0deg, #ff6b6b, #ffe27a, #45e59a, #4fe3f0, #5aa2ff, #a88bff, #ff6fd0, #ff6b6b); }
+html.d-holo .ui-own span { text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+html.d-holo .err-code { margin-top: 48px; font-weight: 900; font-size: clamp(96px, 26vw, 180px); line-height: .9; letter-spacing: -.05em; color: transparent;
+  background: linear-gradient(180deg, #fff 0%, var(--h-ht) 30%, #b9bcec 48%, #5d5f9e 52%, #d7dbff 72%, #fff 100%); -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 18px 40px rgba(var(--h-hp-rgb),.25)); }
+html.d-holo .err-actions a { padding: 10px 18px; border-radius: 999px; font-weight: 600; color: var(--h-ht); background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
+html.d-holo .err-actions a:first-child { color: var(--h-hi); border-color: transparent; background: linear-gradient(100deg, var(--h-hc), var(--h-hv2) 50%, var(--h-hp2)); box-shadow: 0 0 22px -6px rgba(var(--h-hc-rgb),.7); }
+html.d-holo button:active, html.d-holo .err-actions a:active { filter: brightness(.88); }
+html.d-holo :focus-visible { outline: 2px solid var(--h-hc); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html.d-holo * { transition: none !important; } }
+html.d-holo .doc h2 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; color: var(--h-ht); }
+html.d-holo .doc h3 { color: var(--h-ht2); }
+html.d-holo .doc p, html.d-holo .doc li { color: var(--h-ht2); }
+html.d-holo .doc a, html.d-holo .legal a { color: var(--h-hc); }
+html.d-neutral .doc h2 { font-size: 19px; font-weight: 700; }
+html.d-metro .doc h2 { font-size: 24px; font-weight: 300; text-transform: lowercase; }
+html.d-metro .doc h3 { font-weight: 600; }
+html.d-holo .userpage th, html.d-holo .userpage td { border: 1px solid rgba(255,255,255,.14); }
+html.d-holo .userpage th { background: rgba(255,255,255,.06); color: var(--h-ht); }
+html.d-holo .userpage blockquote { border-left: 3px solid var(--h-hc); color: var(--h-ht2); }
+html.d-holo .userpage pre, html.d-holo .userpage code { background: rgba(255,255,255,.06); border-radius: 8px; }
+html.d-holo .userpage hr { background: linear-gradient(90deg, rgba(var(--h-hc-rgb),.6), rgba(var(--h-hp-rgb),.6)); }
+html.d-holo .userpage h1, html.d-holo .userpage h2, html.d-holo .userpage h3 { color: var(--h-ht); }
+html.d-holo .inh-banner { color: var(--h-hg); }
+html.d-holo .inh-err { color: var(--h-hp); }
+html.d-holo .inh-code input[type=text] { color: var(--h-ht); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.18); border-radius: 999px; }
+html.d-holo .inh-code input[type=text]:focus { outline: none; border-color: var(--h-hc); box-shadow: 0 0 0 3px rgba(var(--h-hc-rgb),.25); }
+html.d-holo .inh-code button { border-radius: 999px; color: var(--h-hi); background: linear-gradient(100deg, var(--h-hc), var(--h-hv2) 50%, var(--h-hp2)); box-shadow: 0 0 22px -6px rgba(var(--h-hc-rgb),.7); }
+html.d-holo .inh-code button.alt { color: var(--h-ht); background: rgba(255,255,255,.07); box-shadow: none; border: 1px solid rgba(255,255,255,.14); }
