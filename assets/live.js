@@ -1,0 +1,216 @@
+/* edding – Live: Besucherzahl („x online“) und Hinweise, wenn jemand einen Gegner sucht. Reines ES5.
+   Identische Kopie in server/www/assets, systemtools-web/assets und WP-web.apps/assets.
+   Wird von design.js nachgeladen, aber nur auf dem eigenen Server (nicht auf GitHub Pages) und nicht in der Verwaltung.
+
+   - Meldet sich bei /api/da.php: sichtbare Seite alle 10 s, im Hintergrund alle 60 s (mit Systembenachrichtigung alle 15 s).
+     Im Browser wird dafür nichts gespeichert.
+   - Element #sOnline (Startseiten) bekommt die Zahl der Besucher der letzten 75 s.
+   - Sucht jemand „Gegen Zufall“, erscheint oben ein Hinweis für 8 s; ein Tipp darauf tritt genau dieser Partie bei.
+     Wird die Seite gerade nicht bedient (Hintergrund-Tab, anderes Fenster vorne), kommt zusätzlich eine Systembenachrichtigung –
+     nur wenn sie eingeschaltet ist (localStorage live.sys = on, Schalter in den Design-Einstellungen oder Knopf im Hinweis) und
+     der Browser sie erlaubt. Kein Web-Push: das geht nur, solange irgendeine Seite des Servers offen ist (Wunsch vom 17.12.2026).
+     Kein Hinweis, solange man selbst in einer Runde ist (Online-Partie, Suche, Werwolf, Duell-Arena) oder die Hinweise
+     abgeschaltet hat (localStorage live.notify = off; umschalten in den Design-Einstellungen oder im Hinweis selbst).
+     Schon gezeigte Suchen merkt sich nur die aktuelle Seite (im Speicher), damit der Hinweis dort nicht alle 10 s neu kommt.
+     Nach einem Seitenwechsel erscheint eine noch laufende Suche wieder (Wunsch vom 13.12.2026). */
+(function (w, d) {
+  "use strict";
+  if (w.EddingLive) { return; }
+  var API = "/api/da.php", timer = 0, hideT = 0, ban = null, shown = {}, cssDone = false, SHOW = 8000;
+
+  function ls(k, v) {
+    try {
+      if (v === undefined) { return w.localStorage.getItem(k); }
+      if (v === null) { w.localStorage.removeItem(k); } else { w.localStorage.setItem(k, v); }
+    } catch (e) {}
+    return null;
+  }
+  function enabled() { return ls("live.notify") !== "off"; }
+  function hidden() { return !!(d.hidden || d.msHidden || d.webkitHidden); }
+  /* Wird die Seite gerade bedient? Sichtbar und (soweit der Browser es sagt) das Fenster vorne */
+  function attended() {
+    if (hidden()) { return false; }
+    try { if (d.hasFocus && !d.hasFocus()) { return false; } } catch (e) {}
+    return true;
+  }
+
+  /* ---------- Systembenachrichtigung ---------- */
+  /* "na" = geht hier nicht (kein HTTPS, alter Browser), "blocked" = im Browser verboten, "on", "off" */
+  function sysState() {
+    var N = w.Notification;
+    if (!N || w.isSecureContext === false) { return "na"; }
+    if (N.permission === "denied") { return "blocked"; }
+    return ls("live.sys") === "on" && N.permission === "granted" ? "on" : "off";
+  }
+  function sysOn() { return enabled() && sysState() === "on"; }
+  /* einschalten (fragt den Browser um Erlaubnis; nur nach einem Tipp/Klick) oder ausschalten; cb(neuer Zustand) */
+  function sysSet(on, cb) {
+    var N = w.Notification, done = false;
+    function fin() {
+      if (done) { return; }
+      done = true;
+      if (N && N.permission === "granted") { ls("live.sys", "on"); } else { ls("live.sys", null); }
+      if (cb) { cb(sysState()); }
+      tick();
+    }
+    if (!on || !N) { ls("live.sys", null); if (cb) { cb(sysState()); } return; }
+    if (N.permission === "granted") { fin(); return; }
+    try {
+      var pr = N.requestPermission(fin);        // ältere Safari: Rückruf, neuere Browser: Promise
+      if (pr && pr.then) { pr.then(fin, fin); }
+    } catch (e) { fin(); }
+  }
+  function sysShow(s) {
+    var url = w.location.protocol + "//" + w.location.host + target(s);
+    var title = s.name + " sucht einen Gegner", opt = {
+      body: s.title + " – tippen zum Mitspielen", tag: "live-" + s.id, data: { url: url },
+      icon: "/systemtools-web/assets/icons/icon-192.png"
+    };
+    function plain() {
+      try {
+        var n = new w.Notification(title, opt);
+        n.onclick = function () { try { w.focus(); } catch (e) {} n.close(); w.location.href = url; };
+        setTimeout(function () { try { n.close(); } catch (e) {} }, 60000);
+      } catch (e) {}                            // z. B. Android ohne Service Worker: dann eben nur der Hinweis auf der Seite
+    }
+    try {
+      var sw = w.navigator.serviceWorker;
+      if (sw && sw.getRegistration) {
+        sw.getRegistration().then(function (reg) {
+          if (reg && reg.showNotification) { reg.showNotification(title, opt).then(null, plain); } else { plain(); }
+        }, plain);
+        return;
+      }
+    } catch (e) {}
+    plain();
+  }
+  /* Ist man gerade selbst in einer Runde? */
+  function busy() {
+    try {
+      if (w.MP && w.MP.busy && w.MP.busy()) { return true; }
+      if (w.WW && w.WW.busy && w.WW.busy()) { return true; }
+      if (d.querySelector && d.querySelector(".du-arena")) { return true; }
+    } catch (e) {}
+    return false;
+  }
+  function get(url, cb) {
+    var x;
+    try { x = new XMLHttpRequest(); } catch (e) { cb(null); return; }
+    x.open("GET", url, true);
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4) { return; }
+      var r = null;
+      if (x.status === 200) { try { r = JSON.parse(x.responseText); } catch (e) {} }
+      cb(r);
+    };
+    try { x.send(); } catch (e) { cb(null); }
+  }
+
+  function tick() {
+    clearTimeout(timer);
+    var hid = hidden(), want = enabled() && (!hid || sysOn()) && !busy();
+    get(API + "?s=" + (want ? 1 : 0) + "&_=" + (+new Date()), function (r) {
+      if (r) {
+        var el = d.getElementById("sOnline");
+        if (el && typeof r.online === "number") { el.textContent = String(Math.max(1, r.online)); }
+        if (want && r.search && r.search.length && enabled() && !busy()) { pick(r.search); }
+      }
+      timer = setTimeout(tick, hidden() ? (sysOn() ? 15000 : 60000) : 10000);
+    });
+  }
+  function pick(list) {
+    var me = (ls("lb.name") || "").toLowerCase(), i, s;
+    for (i = 0; i < list.length; i++) {
+      s = list[i];
+      if (shown[s.id] || (me && String(s.name).toLowerCase() === me)) { continue; }
+      shown[s.id] = 1;
+      show(s);
+      if (!attended() && sysOn()) { sysShow(s); }
+      return;                                  // immer nur ein Hinweis auf einmal
+    }
+  }
+
+  /* ---------- Hinweis ---------- */
+  function css() {
+    if (cssDone) { return; }
+    cssDone = true;
+    var t = ".live-ban{position:fixed;left:50%;top:10px;z-index:10000;width:92%;max-width:440px;margin-left:-46%;box-sizing:border-box;" +
+      "padding:12px 44px 10px 14px;border-radius:14px;background:#1d2236;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer;" +
+      "font-size:15px;line-height:1.35;text-align:left;overflow:hidden;opacity:0;-webkit-transform:translateY(-130%);transform:translateY(-130%);" +
+      "-webkit-transition:transform .3s,opacity .3s;transition:transform .3s,opacity .3s}" +
+      "@media (min-width:478px){.live-ban{margin-left:-220px}}" +
+      ".live-ban.in{opacity:1;-webkit-transform:translateY(0);transform:translateY(0)}" +
+      ".live-ban p{margin:0 0 8px}.live-ban b{font-weight:700}" +
+      ".live-go{display:inline-block;border:0;border-radius:18px;padding:7px 16px;margin:0 10px 0 0;font:inherit;font-weight:700;cursor:pointer;background:#7cf0ff;color:#0d1020}" +
+      ".live-off{display:inline-block;border:0;background:none;color:inherit;opacity:.7;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 0}" +
+      ".live-x{position:absolute;right:6px;top:6px;width:34px;height:34px;border:0;background:none;color:inherit;font-size:22px;line-height:34px;cursor:pointer;opacity:.75;padding:0}" +
+      ".live-t{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#7cf0ff;-webkit-transition:width 8s linear;transition:width 8s linear}" +
+      ".live-sys{display:block;border:0;background:none;color:inherit;opacity:.7;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 0}" +
+      "html.d-metro .live-ban{border-radius:0}html.d-metro .live-go{border-radius:0}";
+    var s = d.createElement("style"); s.id = "liveCss";
+    if (s.styleSheet) { s.styleSheet.cssText = t; } else { s.appendChild(d.createTextNode(t)); }
+    d.getElementsByTagName("head")[0].appendChild(s);
+    if (w.UI && w.UI.css) {
+      w.UI.css(function (c) {
+        return ".live-ban{background:" + c.sf + ";color:" + c.tx + ";border:1px solid " + c.bd + "}.live-go,.live-t{background:" + c.ac + ";color:" + c.onac + "}";
+      });
+    }
+  }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function target(s) {
+    var wp = /^\/wp-web\.apps\//i.test(w.location.pathname);
+    return (wp ? "/WP-web.apps" : "/systemtools-web") + "/apps/" + encodeURIComponent(s.game) + "/?zufall=" + s.id;
+  }
+  function hide() {
+    clearTimeout(hideT);
+    if (!ban) { return; }
+    var b = ban; ban = null;
+    b.className = "live-ban";
+    setTimeout(function () { if (b.parentNode) { b.parentNode.removeChild(b); } }, 350);
+  }
+  function show(s) {
+    css(); hide();
+    var b = d.createElement("div");
+    b.className = "live-ban"; b.setAttribute("role", "status");
+    b.innerHTML = "<p><b>" + esc(s.name) + "</b> sucht einen Gegner für <b>" + esc(s.title) + "</b>.</p>" +
+      '<button type="button" class="live-go">Mitspielen</button><button type="button" class="live-off">Hinweise abschalten</button>' +
+      '<button type="button" class="live-x" aria-label="Hinweis schließen">×</button>' +
+      (sysState() === "off" ? '<button type="button" class="live-sys">Auch als Systembenachrichtigung</button>' : "") + '<i class="live-t"></i>';
+    d.body.appendChild(b); ban = b;
+    var bs = b.getElementsByTagName("button");
+    bs[1].onclick = function (e) { stop(e); ls("live.notify", "off"); hide(); };
+    bs[2].onclick = function (e) { stop(e); hide(); };
+    if (bs[3]) {
+      bs[3].onclick = function (e) {
+        stop(e);
+        var me = this;
+        clearTimeout(hideT);                   // während der Browser fragt, bleibt der Hinweis stehen
+        sysSet(true, function (st) {
+          me.textContent = st === "on" ? "Systembenachrichtigung ist an" : st === "blocked" ? "Im Browser blockiert – dort erlauben" : "Nicht eingeschaltet";
+          me.disabled = true;
+          hideT = setTimeout(hide, 3000);
+        });
+      };
+    }
+    b.onclick = function () { hide(); w.location.href = target(s); };
+    setTimeout(function () {
+      if (ban !== b) { return; }
+      b.className = "live-ban in";
+      var t = b.getElementsByTagName("i")[0]; if (t) { t.style.width = "0"; }
+    }, 30);
+    hideT = setTimeout(hide, SHOW);
+  }
+  function stop(e) { e = e || w.event; if (e && e.stopPropagation) { e.stopPropagation(); } else if (e) { e.cancelBubble = true; } }
+
+  w.EddingLive = {
+    enabled: enabled,
+    set: function (on) { ls("live.notify", on ? null : "off"); if (!on) { hide(); } },
+    sys: sysState,                             // "na" | "blocked" | "on" | "off"
+    sysSet: sysSet,                            // (an?, Rückruf(neuer Zustand))
+    test: function (s) { css(); show(s || { id: 0, game: "schach", title: "Schach", name: "Testspieler" }); }
+  };
+  try { w.sessionStorage.removeItem("live.shown"); } catch (e) {}   // Rest der früheren Merkliste aufräumen
+  var vis = d.hidden !== undefined ? "visibilitychange" : d.msHidden !== undefined ? "msvisibilitychange" : "webkitvisibilitychange";
+  if (d.addEventListener) { d.addEventListener(vis, function () { if (!hidden()) { tick(); } }, false); }
+  tick();
+})(window, document);

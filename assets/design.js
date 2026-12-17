@@ -21,6 +21,8 @@
      UI.h      Holo-Farben, im Farbton der Akzentfarbe gedreht (hc Cyan, hp Pink, hg Gold, hv Violett, hi Tinte …)
      CSS-Variablen --ui-* und --h-* (nur neue Browser), UI.css(fn) für Regeln, die auch der IE11 braucht. */
 (function (w, d) {
+  /* eigene Adresse merken, um live.js aus demselben Ordner nachzuladen */
+  var selfSrc = (function () { var c = d.currentScript, s = d.getElementsByTagName("script"); return (c && c.src) || (s.length ? s[s.length - 1].src : ""); })();
   "use strict";
   var NAMES = { holo: "Holo", neutral: "Neutral", metro: "Metro" };
   var ALLOWED = { desktop: ["holo", "neutral", "metro"], mobile: ["holo", "neutral", "metro"], legacy: ["neutral", "metro"] };
@@ -247,9 +249,11 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   /* Umschalter: Knöpfe für die erlaubten Designs in el einsetzen (Aussehen kommt vom jeweiligen Design) */
+  var lastSw = null;   // zuletzt gezeichneter Umschalter: neu zeichnen, sobald live.js da ist (Schalter Systembenachrichtigung)
   function switcher(el, opts) {
     if (!el) { return; }
     opts = opts || {};
+    lastSw = [el, opts];
     var list = ALLOWED[device], h = "", i;
     h += '<div class="ui-switch" role="group" aria-label="Design">';
     for (i = 0; i < list.length; i++) {
@@ -260,11 +264,38 @@
     if (!opts.compact) {
       h += '<p class="ui-note">Standard für dieses Gerät (' + DEVNAME[device] + "): " + NAMES[DEFAULT[device]] +
         ". Die Wahl gilt für alle Seiten des Servers und wird nur in diesem Browser gespeichert.</p>";
+      if (onServer) {
+        var off = false;
+        try { off = w.localStorage.getItem("live.notify") === "off"; } catch (e) {}
+        h += '<div class="ui-switch ui-live" style="margin-top:4px" role="group" aria-label="Hinweise auf Spielersuche">' +
+          '<button type="button" data-n="on" aria-pressed="' + !off + '">Hinweise an</button>' +
+          '<button type="button" data-n="off" aria-pressed="' + off + '">Hinweise aus</button></div>' +
+          '<p class="ui-note">Hinweis oben auf der Seite, wenn jemand bei einem Online-Spiel „Gegen Zufall“ einen Gegner sucht. Kommt nicht, solange du selbst in einer Runde bist.</p>';
+        /* Systembenachrichtigung (live.js): nur wenn Hinweise an sind und der Browser es kann */
+        var L = w.EddingLive, sy = L && L.sys ? L.sys() : "na";
+        if (!off && sy !== "na") {
+          h += '<div class="ui-switch ui-live" style="margin-top:4px" role="group" aria-label="Systembenachrichtigung">' +
+            '<button type="button" data-y="on" aria-pressed="' + (sy === "on") + '">Systembenachrichtigung an</button>' +
+            '<button type="button" data-y="off" aria-pressed="' + (sy !== "on") + '">aus</button></div>' +
+            '<p class="ui-note">' + (sy === "blocked" ? "Benachrichtigungen sind für diese Seite im Browser blockiert. Erlauben kannst du sie in den Einstellungen des Browsers (Website-Einstellungen)." :
+            "Zusätzlich eine Benachrichtigung des Systems, wenn die Seite gerade nicht bedient wird (anderer Tab, anderes Fenster). Funktioniert nur, solange eine Seite dieses Servers offen ist; auf dem iPhone nur, wenn die Seite zum Home-Bildschirm hinzugefügt ist.") + "</p>";
+        }
+      }
     }
     el.innerHTML = h;
     var btns = el.getElementsByTagName("button");
     for (i = 0; i < btns.length; i++) {
       btns[i].onclick = function () {
+        var n = this.getAttribute("data-n");
+        if (n) {
+          try { if (n === "off") { w.localStorage.setItem("live.notify", "off"); } else { w.localStorage.removeItem("live.notify"); } } catch (e) {}
+          switcher(el, opts); return;
+        }
+        var y = this.getAttribute("data-y");
+        if (y) {
+          if (w.EddingLive && w.EddingLive.sysSet) { w.EddingLive.sysSet(y === "on", function () { switcher(el, opts); }); }
+          return;
+        }
         var v = this.getAttribute("data-d");
         if (v !== design) { set(v); }
       };
@@ -369,4 +400,12 @@
     on: function (fn) { listeners.push(fn); },
     color: { hexToRgb: hexToRgb, rgbToHex: rgbToHex, rgbToHsl: rgbToHsl, hslToHex: hslToHex, lum: lum, mix: mix }
   };
+
+  /* Live-Anzeige (Besucherzahl, Hinweise auf Spielersuche) nur auf dem eigenen Server, nicht in Verwaltung und Umfragen */
+  if (onServer && !/^\/(admin|umfragen)(\/|$)/.test(w.location.pathname) && selfSrc && /design\.js/.test(selfSrc) && w.XMLHttpRequest) {
+    var lsEl = d.createElement("script");
+    lsEl.src = selfSrc.replace(/design\.js/, "live.js"); lsEl.async = true;
+    lsEl.onload = function () { if (lastSw && lastSw[0].parentNode) { switcher(lastSw[0], lastSw[1]); } };
+    (d.getElementsByTagName("head")[0] || d.documentElement).appendChild(lsEl);
+  }
 })(window, document);
