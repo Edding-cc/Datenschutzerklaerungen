@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datenschutzerklärung – MausTempo</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <script src="assets/design.js"></script>
+  <script src="assets/designs-legacy.js"></script>
+  <style>
+    /* ── TOKENS ────────────────────────────────────── */
+    :root {
+      --accent:        #F5BF2A;
+      --accent-bg:     rgba(245,191,42,.13);
+      --accent-border: rgba(245,191,42,.32);
+      --radius:        16px;
+      --radius-sm:     10px;
+      --pill:          100px;
+      --transition:    .25s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg:          #161210;
+      --bg-card:     #222018;
+      --bg-inner:    #1A1814;
+      --bg-tag:      #2C2820;
+      --text:        #EDE8DC;
+      --text-muted:  #8A8070;
+      --border:      #36302A;
+    }
+    [data-theme="light"] {
+      --bg:          #F0EAE0;
+      --bg-card:     #E6E0D4;
+      --bg-inner:    #DDD7CA;
+      --bg-tag:      #D4CFC4;
+      --text:        #1A1612;
+      --text-muted:  #7A7068;
+      --border:      #C8C2B6;
+    }
+
+    /* ── RESET & BASE ───────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background var(--transition), color var(--transition);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; font-weight: 700; }
+    a:hover { text-decoration: underline; }
+
+    /* ── HEADER ─────────────────────────────────────── */
+    .header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg-card);
+      border-bottom: 1.5px solid var(--border);
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      backdrop-filter: blur(6px);
+    }
+    .header-brand {
+      font-size: 1rem; font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -.01em;
+    }
+    .header-controls { display: flex; align-items: center; gap: 8px; }
+
+    /* language pill */
+    .lang-toggle {
+      display: flex; background: var(--bg-inner);
+      border-radius: var(--pill); padding: 3px; gap: 2px;
+      border: 1.5px solid var(--border);
+    }
+    .lang-btn {
+      padding: 4px 13px; border: none; border-radius: var(--pill);
+      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .8rem;
+      cursor: pointer; transition: background var(--transition), color var(--transition);
+      background: transparent; color: var(--text-muted);
+    }
+    .lang-btn.active { background: var(--accent); color: #1A1612; }
+
+    /* theme toggle */
+    .theme-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--bg-inner);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: .95rem; transition: border-color var(--transition);
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    /* ── LAYOUT ─────────────────────────────────────── */
+    main {
+      max-width: 780px; margin: 0 auto;
+      padding: 20px 14px 60px;
+    }
+    @media(min-width:600px)  { main { padding: 28px 20px 72px; } }
+    @media(min-width:900px)  { main { padding: 36px 24px 80px; } }
+
+    /* ── HERO ───────────────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 28px 16px 22px;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: 900; letter-spacing: -.02em;
+      margin-bottom: 6px;
+    }
+    .hero .hero-sub {
+      font-size: .85rem; color: var(--text-muted); font-weight: 600;
+    }
+
+    /* ── CARD ───────────────────────────────────────── */
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px 20px;
+      margin-bottom: 14px;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .card.accent-card {
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+    }
+
+    /* section eyebrow */
+    .eyebrow {
+      font-size: .68rem; font-weight: 900;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 10px;
+    }
+
+    .card h2 {
+      font-size: 1.05rem; font-weight: 800;
+      margin-bottom: 9px; line-height: 1.3;
+    }
+    .card p {
+      font-size: .91rem; line-height: 1.68;
+      color: var(--text); margin-bottom: 9px;
+    }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul {
+      padding-left: 18px; margin-bottom: 9px;
+    }
+    .card ul li {
+      font-size: .91rem; line-height: 1.68; margin-bottom: 3px;
+    }
+
+    /* ── BADGE ──────────────────────────────────────── */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 10px; border-radius: var(--pill);
+      font-size: .72rem; font-weight: 800;
+      background: var(--bg-tag); border: 1.5px solid var(--border);
+      color: var(--text-muted); margin-bottom: 7px;
+    }
+    .badge.opt {
+      background: var(--accent-bg); border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* ── THIRD PARTY ITEMS ──────────────────────────── */
+    .tp-item {
+      padding: 14px 0;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .tp-item:first-child { padding-top: 4px; }
+    .tp-item:last-child  { border-bottom: none; padding-bottom: 0; }
+
+    .tp-name {
+      font-size: 1rem; font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .tp-desc {
+      font-size: .88rem; line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+    .tp-desc strong { color: var(--text); }
+
+    /* ── RIGHTS LIST ────────────────────────────────── */
+    .rights-list { list-style: none; padding: 0; }
+    .rights-list li {
+      display: flex; gap: 11px; align-items: flex-start;
+      padding: 11px 0;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .rights-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .r-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+    .r-text strong { display: block; font-size: .93rem; font-weight: 800; margin-bottom: 2px; }
+    .r-text span   { font-size: .84rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* ── CONTACT ROWS ───────────────────────────────── */
+    .contact-row {
+      display: flex; align-items: center; gap: 10px;
+      font-size: .92rem; margin-bottom: 8px;
+    }
+    .contact-row:last-child { margin-bottom: 0; }
+    .contact-row .ci { font-size: 1.1rem; }
+
+    /* placeholder highlight */
+    .placeholder {
+      background: rgba(245,191,42,.2); border: 1.5px dashed var(--accent);
+      border-radius: 6px; padding: 1px 7px;
+      color: var(--accent); font-weight: 800; font-size: .88rem;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+    footer {
+      text-align: center; padding: 20px 16px 28px;
+      border-top: 1.5px solid var(--border);
+      color: var(--text-muted); font-size: .8rem; font-weight: 600;
+    }
+
+    /* ── LANGUAGE VISIBILITY ────────────────────────── */
+    body.lang-de .en { display: none !important; }
+    body.lang-en .de { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="assets/designs.css">
+</head>
+
+<body data-theme="dark" class="lang-de">
+
+<!-- ░░ HEADER ░░ -->
+<header class="header">
+  <div class="header-start">
+    <a class="backlink" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="de">Übersicht</span><span class="en">Overview</span></a>
+    <div class="header-brand">MausTempo</div>
+  </div>
+  <div class="header-controls">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('de')">DE</button>
+      <button class="lang-btn"        onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<!-- ░░ MAIN ░░ -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1 class="de">Datenschutzerklärung</h1>
+    <h1 class="en">Privacy Policy</h1>
+    <p class="hero-sub de">MausTempo für Windows · Stand: Dezember 2026</p>
+    <p class="hero-sub en">MausTempo for Windows · Last updated: December 2026</p>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow de">Übersicht</div>
+    <div class="eyebrow en">Overview</div>
+
+    <h2 class="de">Das Wichtigste in Kürze</h2>
+    <h2 class="en">Summary</h2>
+    <p class="de">MausTempo stellt für jede Maus eine eigene Zeigergeschwindigkeit und für jede Tastatur ein eigenes Tastaturlayout ein. Das Programm arbeitet <strong>ausschließlich lokal auf deinem Rechner</strong>.</p>
+    <p class="en">MausTempo sets an individual pointer speed for each mouse and an individual keyboard layout for each keyboard. The program works <strong>exclusively locally on your computer</strong>.</p>
+    <p class="de">Es baut <strong>keine Netzwerkverbindungen</strong> auf. Es gibt kein Benutzerkonto, kein Tracking, keine Werbung, keine Absturzberichte und keine Analyse. Der Anbieter (Edding) erhält <strong>keine Daten</strong> von dir.</p>
+    <p class="en">It makes <strong>no network connections</strong>. There is no user account, no tracking, no advertising, no crash reporting and no analytics. The provider (Edding) receives <strong>no data</strong> from you.</p>
+    <p class="de"><strong>Tastatur:</strong> MausTempo erfährt nur, <em>auf welcher Tastatur</em> getippt wird. <strong>Welche Tasten du drückst, liest das Programm nicht</strong> und speichert es nirgends.</p>
+    <p class="en"><strong>Keyboard:</strong> MausTempo only learns <em>which keyboard</em> is being used. <strong>The program does not read which keys you press</strong> and does not store them anywhere.</p>
+
+  </div>
+
+  <div class="card">
+    <div class="eyebrow de">Verantwortlicher</div>
+    <div class="eyebrow en">Controller</div>
+
+    <h2 class="de">Wer ist verantwortlich?</h2>
+    <h2 class="en">Who is responsible?</h2>
+    <p class="de">Anbieter des Programms ist:</p>
+    <p class="en">The program is provided by:</p>
+
+    <div class="contact-row">
+      <span class="ci">👤</span>
+      <span><strong>Nathan Geiger</strong> (Edding)</span>
+    </div>
+    <div class="contact-row">
+      <span class="ci">✉️</span>
+      <span><a href="mailto:edding-cc+kontakt@hotmail.com">edding-cc+kontakt@hotmail.com</a></span>
+    </div>
+    <p class="de">„Edding“ ist ein Pseudonym. Anbieter ist eine Privatperson. Ein Datenschutzbeauftragter ist nicht bestellt (gesetzlich nicht erforderlich).</p>
+    <p class="en">"Edding" is a pseudonym. The provider is a private individual. No data protection officer has been appointed (not required by law).</p>
+
+  </div>
+
+  <div class="card">
+    <div class="eyebrow de">Funktionsweise</div>
+    <div class="eyebrow en">How it works</div>
+
+    <h2 class="de">Was das Programm im Betrieb verarbeitet</h2>
+    <h2 class="en">What the program processes while running</h2>
+    <p class="de">Damit MausTempo weiß, welches Gerät du gerade benutzt, meldet Windows dem Programm über die Schnittstelle „Raw Input“ jede Mausbewegung und – wenn die Tastatur-Funktion eingeschaltet ist – jeden Tastendruck. Ausgewertet wird davon <strong>nur der Kopf der Meldung</strong>: Gerätetyp und Geräte-Kennung. Bewegungsdaten und Tastencodes werden nicht abgerufen.</p>
+    <p class="en">So that MausTempo knows which device you are using, Windows reports every mouse movement and – if the keyboard feature is switched on – every keystroke to the program via the "Raw Input" interface. Only the <strong>header of each message</strong> is evaluated: device type and device ID. Movement data and key codes are not retrieved.</p>
+    <p class="de">Wechselt das Gerät, setzt MausTempo die Zeigergeschwindigkeit von Windows (nur für die laufende Sitzung) bzw. bittet das Fenster im Vordergrund, auf das gewählte Tastaturlayout zu wechseln. Dafür wird kurz abgefragt, welches Fenster im Vordergrund ist und welches Layout es gerade nutzt. Nichts davon wird gespeichert oder protokolliert.</p>
+    <p class="en">When the device changes, MausTempo sets the Windows pointer speed (for the current session only) or asks the foreground window to switch to the chosen keyboard layout. For this, it briefly checks which window is in the foreground and which layout it currently uses. None of this is stored or logged.</p>
+    <p class="de">Die Tastatur-Funktion lässt sich im Menü jederzeit ausschalten. Dann sendet Windows dem Programm keine Tastatur-Meldungen mehr.</p>
+    <p class="en">The keyboard feature can be switched off in the menu at any time. Windows then no longer sends keyboard messages to the program.</p>
+
+  </div>
+
+  <div class="card">
+    <div class="eyebrow de">Lokale Daten</div>
+    <div class="eyebrow en">Local Data</div>
+
+    <h2 class="de">Was wird auf deinem Rechner gespeichert?</h2>
+    <h2 class="en">What is stored on your computer?</h2>
+    <p class="de">In der Datei <code>%APPDATA%\MausTempo\MausTempo.ini</code> speichert MausTempo nur:</p>
+    <p class="en">In the file <code>%APPDATA%\MausTempo\MausTempo.ini</code>, MausTempo stores only:</p>
+    <ul class="de">
+      <li>die technische Kennung deiner Mäuse und Tastaturen (Hersteller- und Produktnummer, z.&nbsp;B. <code>VID_24AE&amp;PID_2001</code>)</li>
+      <li>den Gerätenamen, den das Gerät selbst meldet (z.&nbsp;B. „Rapoo 5G Wireless Device“)</li>
+      <li>die gewählte Geschwindigkeitsstufe bzw. das gewählte Tastaturlayout</li>
+      <li>deine allgemeinen Einstellungen (Standardstufe, Tastatur-Funktion an/aus)</li>
+    </ul>
+    <ul class="en">
+      <li>the technical ID of your mice and keyboards (vendor and product number, e.g. <code>VID_24AE&amp;PID_2001</code>)</li>
+      <li>the device name reported by the device itself (e.g. "Rapoo 5G Wireless Device")</li>
+      <li>the selected speed level or keyboard layout</li>
+      <li>your general settings (default level, keyboard feature on/off)</li>
+    </ul>
+    <p class="de">Außerdem legt das Setup das Programm unter <code>C:\ep\Edding\</code> ab, erstellt einen Startmenü-Eintrag und einen Eintrag unter „Installierte Apps“. Schaltest du „Mit Windows starten“ ein, trägt MausTempo sich in den Autostart deines Benutzerkontos ein (<code>HKEY_CURRENT_USER\…\Run</code>).</p>
+    <p class="en">In addition, the setup places the program under <code>C:\ep\Edding\</code>, creates a Start menu entry and an entry under "Installed apps". If you switch on "Start with Windows", MausTempo adds itself to the autostart of your user account (<code>HKEY_CURRENT_USER\…\Run</code>).</p>
+    <p class="de">Diese Daten verlassen deinen Rechner nicht. Sie bleiben, bis du sie löschst oder bei der Deinstallation löschen lässt.</p>
+    <p class="en">This data does not leave your computer. It remains until you delete it or have it deleted during uninstallation.</p>
+
+  </div>
+
+  <div class="card">
+    <div class="eyebrow de">Herunterladen und Windows</div>
+    <div class="eyebrow en">Download and Windows</div>
+
+    <h2 class="de">Was außerhalb des Programms passiert</h2>
+    <h2 class="en">What happens outside the program</h2>
+    <p class="de"><strong>Download:</strong> Wenn du MausTempo von <a href="https://edding.sytes.net/" target="_blank" rel="noopener">edding.sytes.net</a> herunterlädst, gilt für den Besuch der Webseite deren <a href="edding%20sytes.html">Datenschutzerklärung</a>.</p>
+    <p class="en"><strong>Download:</strong> If you download MausTempo from <a href="https://edding.sytes.net/" target="_blank" rel="noopener">edding.sytes.net</a>, the website&#39;s <a href="edding%20sytes.html">privacy policy</a> (German) applies to your visit.</p>
+    <p class="de"><strong>Windows:</strong> Windows selbst kann beim Starten heruntergeladener Programme Informationen an Microsoft senden, zum Beispiel für die SmartScreen-Prüfung oder den Virenschutz. Dafür ist <strong>Microsoft verantwortlich</strong>; es gelten die Datenschutzbestimmungen von Microsoft. Das Programm selbst sendet nichts.</p>
+    <p class="en"><strong>Windows:</strong> Windows itself may send information to Microsoft when you start downloaded programs, e.g. for the SmartScreen check or antivirus protection. <strong>Microsoft is responsible</strong> for this; Microsoft&#39;s privacy terms apply. The program itself sends nothing.</p>
+    <a href="https://privacy.microsoft.com/de-de/privacystatement" target="_blank" rel="noopener" class="de">Datenschutzerklärung von Microsoft →</a>
+    <a href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener" class="en">Microsoft Privacy Statement →</a>
+
+  </div>
+
+  <div class="card">
+    <div class="eyebrow de">Rechtsgrundlagen</div>
+    <div class="eyebrow en">Legal Basis</div>
+
+    <h2 class="de">Warum ist die Verarbeitung erlaubt?</h2>
+    <h2 class="en">Why is processing permitted?</h2>
+    <p class="de">Der Anbieter verarbeitet beim Betrieb des Programms keine personenbezogenen Daten von dir, weil keine Daten an ihn übertragen werden. Die lokale Speicherung deiner Einstellungen dient allein dazu, die von dir gewünschte Funktion bereitzustellen (<strong>Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO</strong>, Nutzung des Programms gemäß seinem Zweck).</p>
+    <p class="en">The provider does not process any personal data from you while the program is running, because no data is transmitted to him. Storing your settings locally serves only to provide the function you want (<strong>Art. 6(1)(b) GDPR</strong>, use of the program for its intended purpose).</p>
+
+  </div>
+
+  <div class="card">
+    <div class="eyebrow de">Deine Rechte</div>
+    <div class="eyebrow en">Your Rights</div>
+
+    <h2 class="de">Betroffenenrechte (DSGVO)</h2>
+    <h2 class="en">Data subject rights (GDPR)</h2>
+
+    <p class="de">Weil alle Daten nur auf deinem Rechner liegen, hat der Anbieter keine Daten über dich, über die er Auskunft geben, die er berichtigen oder löschen könnte. Du hast trotzdem jederzeit die volle Kontrolle:</p>
+    <p class="en">Because all data stays on your computer only, the provider holds no data about you that could be disclosed, corrected or deleted. You still have full control at any time:</p>
+
+    <ul class="rights-list">
+      <li>
+        <span class="r-icon">📋</span>
+        <div class="r-text">
+          <strong class="de">Auskunft</strong>
+          <strong class="en">Access</strong>
+          <span class="de">Alles, was das Programm speichert, kannst du selbst unter <code>%APPDATA%\MausTempo</code> einsehen.</span>
+          <span class="en">You can view everything the program stores yourself under <code>%APPDATA%\MausTempo</code>.</span>
+        </div>
+      </li>
+      <li>
+        <span class="r-icon">✏️</span>
+        <div class="r-text">
+          <strong class="de">Berichtigung</strong>
+          <strong class="en">Rectification</strong>
+          <span class="de">Einstellungen änderst du direkt im Programm.</span>
+          <span class="en">You change settings directly in the program.</span>
+        </div>
+      </li>
+      <li>
+        <span class="r-icon">🗑️</span>
+        <div class="r-text">
+          <strong class="de">Löschung</strong>
+          <strong class="en">Erasure</strong>
+          <span class="de">Bei der Deinstallation (Einstellungen → Apps → Installierte Apps) fragt das Programm, ob auch deine Einstellungen gelöscht werden sollen. Du kannst den Ordner auch jederzeit selbst löschen.</span>
+          <span class="en">When uninstalling (Settings → Apps → Installed apps) you are asked whether your settings should be deleted as well. You can also delete the folder yourself at any time.</span>
+        </div>
+      </li>
+      <li>
+        <span class="r-icon">⚠️</span>
+        <div class="r-text">
+          <strong class="de">Beschwerderecht</strong>
+          <strong class="en">Right to lodge a complaint</strong>
+          <span class="de">Du hast das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, z.&nbsp;B. beim Landesbeauftragten für Datenschutz deines Bundeslandes.</span>
+          <span class="en">You have the right to lodge a complaint with a data protection supervisory authority in your country of residence.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card accent-card">
+    <h2 class="de">📬 Kontakt &amp; Datenschutzfragen</h2>
+    <h2 class="en">📬 Contact &amp; Privacy Questions</h2>
+
+    <p class="de" style="margin-bottom:13px;">Bei Fragen oder Anliegen zum Datenschutz erreichst du mich unter:</p>
+    <p class="en" style="margin-bottom:13px;">For questions or requests regarding data protection, you can reach me at:</p>
+
+    <div class="contact-row">
+      <span class="ci">👤</span>
+      <span><strong>Nathan Geiger</strong> (Edding)</span>
+    </div>
+    <div class="contact-row">
+      <span class="ci">✉️</span>
+      <span><a href="mailto:edding-cc+kontakt@hotmail.com">edding-cc+kontakt@hotmail.com</a></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow de">Aktualisierungen</div>
+    <div class="eyebrow en">Updates</div>
+
+    <h2 class="de">Änderungen dieser Erklärung</h2>
+    <h2 class="en">Changes to this policy</h2>
+    <p class="de">Bei wesentlichen Änderungen des Programms wird auch diese Datenschutzerklärung aktualisiert. Das Datum oben und unten auf dieser Seite zeigt an, wann die letzte Aktualisierung erfolgt ist.</p>
+    <p class="en">When significant changes are made to the program, this privacy policy will be updated accordingly. The date at the top and the bottom of this page indicates when the last update occurred.</p>
+
+  </div>
+
+</main>
+
+<footer>
+  <p class="de">MausTempo · Datenschutzerklärung · Stand: Dezember 2026</p>
+  <p class="en">MausTempo · Privacy Policy · Last updated: December 2026</p>
+</footer>
+
+<script>
+  /* ES5, damit die Seite auch im IE11 (Windows Phone 8.1) läuft. Hell/Dunkel kommt zentral aus design.js. */
+  function syncTheme() { document.body.setAttribute('data-theme', UI.dark ? 'dark' : 'light'); }
+  syncTheme(); UI.on(syncTheme);
+
+
+  function setLang(lang) {
+    document.body.className = document.body.className.replace(/\s*lang-(de|en)/g, '') + ' lang-' + lang;
+    document.documentElement.lang = lang;
+    var btns = document.querySelectorAll('.lang-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].className = 'lang-btn' + (btns[i].getAttribute('onclick').indexOf("'" + lang + "'") >= 0 ? ' active' : '');
+    }
+    document.title = lang === 'de' ? 'Datenschutzerklärung – MausTempo' : 'Privacy Policy – MausTempo';
+  }
+</script>
+</body>
+</html>
