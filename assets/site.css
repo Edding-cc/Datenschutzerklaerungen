@@ -18,7 +18,9 @@ button, .btn, .ui-sw, .pivot button, .err-actions a, .tool, .lbrow, .more, .site
 button:active, .btn:active, .ui-sw:active, .err-actions a:active, .more:active, .sitebar .back:active { -webkit-transform: scale(.94); -ms-transform: scale(.94); transform: scale(.94); }
 .tool:active, .lbrow:active { -webkit-transform: scale(.98); -ms-transform: scale(.98); transform: scale(.98); }
 
-/* ---------- Kopfleiste: zurück + Marke ---------- */
+/* ---------- Kopfleiste: zurück + Marke ----------
+   Steht vor .page und geht darum immer über die ganze Bildschirmbreite (Wunsch vom 22.12.2026) */
+.sitebar { padding-left: 16px; padding-right: 16px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
 .sitebar { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; min-height: 56px; }
 .sitebar .back { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; text-decoration: none; padding: 8px 12px 8px 0; font-size: 15px; }
 .sitebar .back svg { width: 22px; height: 22px; margin-right: 4px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -102,7 +104,6 @@ html.d-metro .inh-mine { text-transform: lowercase; border: 2px solid; }
    NEUTRAL – Form und Schrift (Farben: site-pal.js)
    ==================================================================================== */
 html.d-neutral body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", "Segoe WP", Roboto, sans-serif; }
-html.d-neutral .sitebar { margin: 0 -16px; padding: 0 16px; }
 html.d-neutral .sitebar .back { font-weight: 600; }
 html.d-neutral .title { padding: 22px 0 0; }
 html.d-neutral .title h1 { font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
@@ -147,6 +148,7 @@ html.d-metro .err-actions a { padding: 8px 16px; text-transform: lowercase; }
 /* Breite Bildschirme: über die ganze Breite, Ranglisten in Spalten (nur neue Browser) */
 @media (min-width: 900px) {
   html.d-metro:not(.dev-legacy) .page { max-width: none; padding-left: 4vw; padding-right: 4vw; }
+  html.d-metro:not(.dev-legacy) .sitebar { padding-left: 4vw; padding-right: 4vw; }
   html.d-metro:not(.dev-legacy) .title h1 { font-size: clamp(96px, 9vw, 150px); }
   html.d-metro:not(.dev-legacy) .errpage .title h1 { font-size: clamp(56px, 5vw, 90px); }
   html.d-metro:not(.dev-legacy) .err-code { font-size: clamp(140px, 14vw, 240px); }
@@ -169,7 +171,7 @@ html.d-holo body::before { content: ""; position: fixed; inset: 0; pointer-event
   background-image: radial-gradient(rgba(var(--h-hm-rgb),.2) 1px, transparent 1.2px); background-size: 22px 22px;
   -webkit-mask-image: linear-gradient(to bottom, #000, transparent 60%); mask-image: linear-gradient(to bottom, #000, transparent 60%); }
 html.d-holo .page { max-width: 880px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
-html.d-holo .sitebar { position: sticky; top: 0; z-index: 10; margin: 0 -16px; padding: env(safe-area-inset-top) 16px 0;
+html.d-holo .sitebar { position: sticky; top: 0; z-index: 10; padding-top: env(safe-area-inset-top);
   background: rgba(var(--h-hi-rgb),.72); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
   border-bottom: 1px solid rgba(255,255,255,.08); }
 html.d-holo .sitebar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
@@ -248,3 +250,18 @@ html.d-holo .inh-code input[type=text] { color: var(--h-ht); background: rgba(25
 html.d-holo .inh-code input[type=text]:focus { outline: none; border-color: var(--h-hc); box-shadow: 0 0 0 3px rgba(var(--h-hc-rgb),.25); }
 html.d-holo .inh-code button { border-radius: 999px; color: var(--h-hi); background: linear-gradient(100deg, var(--h-hc), var(--h-hv2) 50%, var(--h-hp2)); box-shadow: 0 0 22px -6px rgba(var(--h-hc-rgb),.7); }
 html.d-holo .inh-code button.alt { color: var(--h-ht); background: rgba(255,255,255,.07); box-shadow: none; border: 1px solid rgba(255,255,255,.14); }
+
+/* ====================================================================================
+   BREIT – Seiten, die laut Verwaltung → Seitenbreite die ganze Bildschirmbreite nutzen (Klasse „breit“ von design.js).
+   Metro nutzt am Computer von sich aus die ganze Breite.
+   ==================================================================================== */
+@media (min-width: 900px) {
+  .sitebar { padding-left: 24px; padding-right: 24px; }
+  html.breit .page { max-width: none; padding-left: 24px; padding-right: 24px; }
+  html.breit .doc p, html.breit .doc ul { max-width: none; }
+  html.d-metro.breit:not(.dev-legacy) .page { padding-left: 4vw; padding-right: 4vw; }
+  /* Ranglisten in Spalten nebeneinander */
+  html.breit:not(.d-metro):not(.dev-legacy) #main.cols { -webkit-column-width: 380px; column-width: 380px; -webkit-column-gap: 22px; column-gap: 22px; margin-top: 18px; }
+  html.breit:not(.d-metro):not(.dev-legacy) #main.cols .board { -webkit-column-break-inside: avoid; break-inside: avoid; margin-top: 0; }
+  html.breit:not(.d-metro):not(.dev-legacy) #main.cols .playbar, html.breit:not(.d-metro):not(.dev-legacy) #main.cols > .sub { -webkit-column-span: all; column-span: all; margin-top: 0; margin-bottom: 16px; }
+}
