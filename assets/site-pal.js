@@ -28,8 +28,8 @@
         N + ".err-actions a.alt{background:" + c.acs + ";color:" + c.tx + "}" +
         /* Startseite Neutral */
         N + ".top{background:" + c.bg + "}" + N + ".top.scrolled{border-bottom-color:" + c.bd + "}" +
-        N + ".logo{background:" + c.ac + ";color:" + c.onac + "}" + N + ".intro," + N + "h2.grp," + N + ".tool span," + N + ".lbrow .g{color:" + c.mu + "}" +
-        N + ".chips li{background:" + c.sf2 + ";color:" + c.mu + "}" + N + ".chips b{color:" + c.tx + "}" + N + ".chips .dot{background:" + c.ok + "}" +
+        N + ".intro," + N + "h2.grp," + N + ".tool span," + N + ".lbrow .g{color:" + c.mu + "}" +
+        N + ".chips li{background:" + c.sf2 + ";color:" + c.mu + "}" + N + ".chips b{color:" + c.tx + "}" + N + ".chips .dot{background:" + c.ok + ";box-shadow:0 0 8px 1px " + c.ok + "}" +
         N + ".tool," + N + ".card{background:" + c.sf + ";border-color:" + c.bd + ";color:" + c.tx + "}" +
         N + ".tool:hover," + N + ".tool:focus{border-color:" + hov + "}" +
         N + ".tool .ic{background:" + c.acs + ";color:" + c.link + "}" + N + ".tool .chev{stroke:" + c.mu + "}" +
