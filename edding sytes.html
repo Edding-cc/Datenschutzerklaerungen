@@ -26,7 +26,7 @@
       <ul>
         <li>Kein Tracking, keine Analyse-Dienste, keine Werbung, keine eingebundenen Schriftarten oder Skripte von fremden Servern. Nur eine eigene Besucherzählung ohne Cookies.</li>
         <li>Der Server steht bei mir zu Hause in Deutschland. Es gibt keinen Hosting-Anbieter, der Daten mitliest.</li>
-        <li>Was du in den Apps einstellst oder eingibst, bleibt in deinem Browser. Auf dem Server landen nur Ranglisten-Einträge, Online-Partien, deine Abzeichen, deine Einstellungen zum Zuschauen und deine Blockierungen, wenn du mitmachst, und Umfrage-Antworten, wenn du teilnimmst.</li>
+        <li>Was du in den Apps einstellst oder eingibst, bleibt in deinem Browser. Auf dem Server landen nur Ranglisten-Einträge, Online-Partien, deine Abzeichen, deine Einstellungen zum Zuschauen und deine Blockierungen, wenn du mitmachst, Umfrage-Antworten, wenn du teilnimmst, und Terminabstimmungen, die du anlegst oder beantwortest.</li>
       </ul>
     </section>
 
@@ -111,12 +111,23 @@
     </section>
 
     <section class="board doc">
+      <h2>Terminfinder</h2>
+      <p>Mit dem Terminfinder kannst du ohne Konto über Termine abstimmen lassen oder mitstimmen. Titel, Ort, Notiz, Dauer, Namen und Kommentare verschlüsselt dein Browser, bevor er sie an den Server schickt. Der Schlüssel steht nur im Link hinter dem „#“, und diesen Teil überträgt dein Browser nicht an den Server. Lesen kann diese Angaben, wer den Link hat.</p>
+      <p>Unverschlüsselt speichert der Server die vorgeschlagenen Termine, die Frist, einen festgelegten Termin, die Einstellung, wer die Antworten sieht, wann die Umfrage angelegt wurde, zu jeder Antwort die Auswahl „Ja“, „Zur Not“ oder „Nein“ und den Zeitpunkt der letzten Änderung. Dazu kommen Prüfsummen zufälliger Schlüssel, damit nur der Organisator die Umfrage und nur du deine Antwort ändern kannst. IP-Adressen werden dabei nicht gespeichert.</p>
+      <p>Deinen Namen, deine Auswahl und deinen Kommentar sehen je nach Einstellung alle mit dem Link (sofort oder erst nach der Frist) oder nur der Organisator. Ein Spitzname genügt. Die Verwaltung zeigt mir von jeder Umfrage nur eine zufällige Kennung, wann sie angelegt wurde, die Anzahl der Termine und Antworten, die Frist und das Löschdatum. Schickt mir jemand den Link, weil etwas nicht in Ordnung ist, kann ich die Umfrage damit lesen und löschen.</p>
+      <p>Die Umfrage wird 14 Tage nach dem letzten vorgeschlagenen Termin gelöscht. Der Organisator kann sie jederzeit vorher löschen, du deine Antwort auf dem Gerät, mit dem du abgestimmt hast. Damit du deine Umfragen wiederfindest, merkt sich dein Browser im lokalen Speicher ihren Titel, das Löschdatum und die Schlüssel.</p>
+      <p>Tippst du auf „In Google Maps öffnen“ oder „Google Kalender“, öffnet sich eine Seite von Google, und der Ort beziehungsweise Titel, Zeit, Ort und Notiz gehen dorthin. Die Kalenderdatei erzeugt dein Browser selbst.</p>
+      <p>Rechtsgrundlage ist beim Anlegen Art. 6 Abs. 1 lit. b DSGVO, weil du die Umfrage selbst startest, und beim Abstimmen deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du widerrufst sie, indem du deine Antwort löschst.</p>
+    </section>
+
+    <section class="board doc">
       <h2>Werkzeuge, die fremde Dienste nutzen</h2>
       <p>Einige Werkzeuge in den App-Sammlungen brauchen für ihre Funktion einen fremden Dienst. Dein Browser verbindet sich dann direkt mit diesem Dienst, und der Anbieter sieht deine IP-Adresse und Browserdaten. Die Verbindung entsteht <b>erst, wenn du die Funktion startest</b>:</p>
       <ul>
         <li><b>Speedtest</b> und <b>Netzwerk → Öffentliche Adresse</b>: Cloudflare und Measurement Lab (M-Lab).</li>
         <li><b>Transkription</b>: Die Programmbibliothek kommt von jsDelivr, das Sprachmodell von Hugging Face. Deine Aufnahme selbst wird nur in deinem Browser verarbeitet und nicht hochgeladen.</li>
         <li><b>Social</b> (nur in der WP 8.1 Version): Bluesky beziehungsweise die Mastodon-Instanz, die du einstellst.</li>
+        <li><b>Terminfinder</b>: Google, wenn du auf „In Google Maps öffnen“ oder „Google Kalender“ tippst.</li>
         <li><b>Datenvolumen</b> (nur in der WP 8.1 Version): ein einfacher Link auf pass.telekom.de.</li>
       </ul>
       <p>Die Übersicht der <b>Datenschutzerklärungen</b> für meine Apps lädt beim Öffnen ihre Dateiliste von GitHub.</p>
@@ -125,7 +136,7 @@
 
     <section class="board doc">
       <h2>Sicherungen</h2>
-      <p>Der Server sichert seinen Datenbestand, also auch Ranglisten und Umfrage-Antworten, auf ein Speichergerät in meinem Heimnetz. Aufbewahrt werden die sechs neuesten Sicherungen. Gelöschte Daten verschwinden dadurch spätestens mit der sechsten folgenden Sicherung auch aus der Sicherung.</p>
+      <p>Der Server sichert seinen Datenbestand, also auch Ranglisten, Umfrage-Antworten und Terminabstimmungen, auf ein Speichergerät in meinem Heimnetz. Aufbewahrt werden die sechs neuesten Sicherungen. Gelöschte Daten verschwinden dadurch spätestens mit der sechsten folgenden Sicherung auch aus der Sicherung.</p>
     </section>
 
     <section class="board doc">
