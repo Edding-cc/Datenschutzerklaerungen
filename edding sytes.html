@@ -26,7 +26,7 @@
       <ul>
         <li>Kein Tracking, keine Analyse-Dienste, keine Werbung, keine eingebundenen Schriftarten oder Skripte von fremden Servern. Nur eine eigene Besucherzählung ohne Cookies.</li>
         <li>Der Server steht bei mir zu Hause in Deutschland. Es gibt keinen Hosting-Anbieter, der Daten mitliest.</li>
-        <li>Was du in den Apps einstellst oder eingibst, bleibt in deinem Browser. Auf dem Server landen nur Ranglisten-Einträge, Online-Partien, deine Abzeichen, deine Einstellungen zum Zuschauen und deine Blockierungen, wenn du mitmachst, Umfrage-Antworten, wenn du teilnimmst, Terminabstimmungen, die du anlegst oder beantwortest, und Quizze, die du anlegst oder bei denen du mitmachst. Eine Einmal-Nachricht liegt dort nur verschlüsselt und nur im Arbeitsspeicher, sie gilt höchstens einen Tag.</li>
+        <li>Was du in den Apps einstellst oder eingibst, bleibt in deinem Browser. Auf dem Server landen nur Ranglisten-Einträge, Online-Partien, deine Abzeichen, deine Einstellungen zum Zuschauen und deine Blockierungen, wenn du mitmachst, Umfrage-Antworten, wenn du teilnimmst, Terminabstimmungen, die du anlegst oder beantwortest, Quizze, die du anlegst oder bei denen du mitmachst, und verschlüsselt die Einträge bei „Ausgaben teilen“. Eine Einmal-Nachricht liegt dort nur verschlüsselt und nur im Arbeitsspeicher, sie gilt höchstens einen Tag.</li>
       </ul>
     </section>
 
@@ -56,7 +56,7 @@
       <p>Die Seite merkt sich ein paar Dinge in deinem Browser, damit sie so funktioniert, wie du es eingestellt hast:</p>
       <ul>
         <li><b>Cookie „design“</b>: dein gewähltes Design (Holo, Neutral oder Metro), damit der Server die passende Startseite ausliefert. Laufzeit ein Jahr.</li>
-        <li><b>Lokaler Speicher</b>: Akzentfarbe, Hell/Dunkel, Einstellungen und Inhalte der Apps (zum Beispiel Notizen, Spielstände, Favoriten), für Ranglisten dein Nickname und ein zufälliger Geräte-Schlüssel. Diese Daten werden nicht an den Server geschickt, außer beim Eintragen in eine Rangliste und bei Online-Spielen, Live-Quiz, Terminfinder und Einmal-Nachricht (siehe dort).</li>
+        <li><b>Lokaler Speicher</b>: Akzentfarbe, Hell/Dunkel, Einstellungen und Inhalte der Apps (zum Beispiel Notizen, Spielstände, Favoriten), für Ranglisten dein Nickname und ein zufälliger Geräte-Schlüssel. Diese Daten werden nicht an den Server geschickt, außer beim Eintragen in eine Rangliste und bei Online-Spielen, Live-Quiz, Terminfinder, „Ausgaben teilen“ und Einmal-Nachricht (siehe dort).</li>
         <li><b>Cookie „lbid“</b>: nur wenn du einen Ranglisten-Nickname festlegst. Es enthält denselben zufälligen Geräte-Schlüssel wie der lokale Speicher und stellt deinen Nickname wieder her, falls der Browser den lokalen Speicher löscht (Safari tut das nach einigen Tagen ohne Besuch). Für Ranglisten, Online-Spiele und die Online-Anzeige in der Verwaltung, für Skripte nicht lesbar, Laufzeit bis 400 Tage.</li>
         <li><b>Cookie „zugang“</b>: nur wenn du einen Zugangscode eingibst. Es enthält die gültigen Codes, damit die freigeschalteten Seiten und Dokumente sichtbar bleiben. Laufzeit 30 Tage; unter <a href="/freigegeben/">Freigegeben</a> kannst du es jederzeit löschen.</li>
         <li><b>Offline-Speicher</b>: Die App-Sammlungen legen ihre eigenen Dateien im Browser ab, damit sie auch ohne Verbindung laufen.</li>
@@ -135,6 +135,15 @@
     </section>
 
     <section class="board doc">
+      <h2>Ausgaben teilen</h2>
+      <p>Mit „Ausgaben teilen“ haltet ihr ohne Konto fest, wer in einer Gruppe was bezahlt hat, und seht, wer wem wie viel schuldet. Titel, Namen, Beträge, Währungen, Tage, Aufteilung und Notizen verschlüsselt dein Browser, bevor er sie an den Server schickt. Der Schlüssel steht nur im Link hinter dem „#“, und diesen Teil überträgt dein Browser nicht an den Server. Gerechnet wird in deinem Browser.</p>
+      <p>Wer den Link hat, <b>sieht alle Einträge und kann sie ändern und löschen</b>. Am Eintrag steht der Name, unter dem ihn zuletzt jemand geändert hat, mit Datum und Uhrzeit. Ein Spitzname genügt. Trag andere nur ein, wenn sie damit einverstanden sind, und gib den Link nur an Leute aus der Gruppe.</p>
+      <p>Unverschlüsselt speichert der Server zu jeder Gruppe eine zufällige Kennung, wann sie angelegt und zuletzt geändert wurde, das Löschdatum, Anzahl und Kennungen der Einträge, Zähler für die Änderungen und die Prüfsumme eines zufälligen Schlüssels, damit nur du als Ersteller die ganze Gruppe löschen kannst. Nickname und IP-Adresse werden dazu nicht gespeichert. In der Verwaltung sehe ich davon Kennung, Zeiten und Anzahl der Einträge. Schickt mir jemand den Link, weil etwas nicht in Ordnung ist, kann ich die Gruppe damit lesen und löschen.</p>
+      <p>Die Gruppe wird 90 Tage nach der letzten Änderung gelöscht. Wer sie angelegt hat, kann sie jederzeit vorher löschen. Einzelne Einträge kann jeder mit dem Link löschen. Dein Browser merkt sich im lokalen Speicher den Titel, die Schlüssel, das Löschdatum und welcher Name deiner ist, damit du die Gruppe wiederfindest.</p>
+      <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, weil du die Funktion selbst nutzt. Für Personen, die von anderen eingetragen werden, ist es Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, gemeinsame Ausgaben gerecht abzurechnen).</p>
+    </section>
+
+    <section class="board doc">
       <h2>QR-Code</h2>
       <p>QR-Codes entstehen in deinem Browser. Texte, WLAN-Daten und Kontakte schickt er nicht an den Server, und gespeichert werden deine Eingaben nirgends. Damit bei einem Link das Icon der Webseite in der Mitte steht, schickt dein Browser nur den Namen der Webseite (zum Beispiel „example.org“) an diesen Server, nicht die ganze Adresse. Der Server ruft die Startseite dieser Webseite auf, holt das Icon, manchmal von einer anderen Adresse, auf die sie verweist, und schickt es dir. Die Betreiber sehen dabei die IP-Adresse dieses Servers, nicht deine. Den Namen der Webseite erfährt auch der Namensserver, den dieser Server nutzt. Name und Icon speichert und protokolliert der Server nicht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, weil du den Code selbst erstellst.</p>
     </section>
@@ -155,7 +164,7 @@
 
     <section class="board doc">
       <h2>Sicherungen</h2>
-      <p>Der Server sichert seinen Datenbestand, also auch Ranglisten, Umfrage-Antworten und Terminabstimmungen, auf ein Speichergerät in meinem Heimnetz. Aufbewahrt werden die sechs neuesten Sicherungen. Gelöschte Daten verschwinden dadurch spätestens mit der sechsten folgenden Sicherung auch aus der Sicherung.</p>
+      <p>Der Server sichert seinen Datenbestand, also auch Ranglisten, Umfrage-Antworten, Terminabstimmungen und die verschlüsselten Einträge von „Ausgaben teilen“, auf ein Speichergerät in meinem Heimnetz. Aufbewahrt werden die sechs neuesten Sicherungen. Gelöschte Daten verschwinden dadurch spätestens mit der sechsten folgenden Sicherung auch aus der Sicherung.</p>
     </section>
 
     <section class="board doc">
