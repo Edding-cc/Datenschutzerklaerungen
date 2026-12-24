@@ -26,7 +26,7 @@
       <ul>
         <li>Kein Tracking, keine Analyse-Dienste, keine Werbung, keine eingebundenen Schriftarten oder Skripte von fremden Servern. Nur eine eigene Besucherzählung ohne Cookies.</li>
         <li>Der Server steht bei mir zu Hause in Deutschland. Es gibt keinen Hosting-Anbieter, der Daten mitliest.</li>
-        <li>Was du in den Apps einstellst oder eingibst, bleibt in deinem Browser. Auf dem Server landen nur Ranglisten-Einträge, Online-Partien, deine Abzeichen, deine Einstellungen zum Zuschauen und deine Blockierungen, wenn du mitmachst, und Umfrage-Antworten, wenn du teilnimmst.</li>
+        <li>Was du in den Apps einstellst oder eingibst, bleibt in deinem Browser. Auf dem Server landen nur Ranglisten-Einträge, Online-Partien, deine Abzeichen, deine Einstellungen zum Zuschauen und deine Blockierungen, wenn du mitmachst, und Umfrage-Antworten, wenn du teilnimmst. Eine Einmal-Nachricht liegt dort nur verschlüsselt und nur im Arbeitsspeicher, sie gilt höchstens einen Tag.</li>
       </ul>
     </section>
 
@@ -56,7 +56,7 @@
       <p>Die Seite merkt sich ein paar Dinge in deinem Browser, damit sie so funktioniert, wie du es eingestellt hast:</p>
       <ul>
         <li><b>Cookie „design“</b>: dein gewähltes Design (Holo, Neutral oder Metro), damit der Server die passende Startseite ausliefert. Laufzeit ein Jahr.</li>
-        <li><b>Lokaler Speicher</b>: Akzentfarbe, Hell/Dunkel, Einstellungen und Inhalte der Apps (zum Beispiel Notizen, Spielstände, Favoriten), für Ranglisten dein Nickname und ein zufälliger Geräte-Schlüssel. Diese Daten werden nicht an den Server geschickt, außer beim Eintragen in eine Rangliste.</li>
+        <li><b>Lokaler Speicher</b>: Akzentfarbe, Hell/Dunkel, Einstellungen und Inhalte der Apps (zum Beispiel Notizen, Spielstände, Favoriten), für Ranglisten dein Nickname und ein zufälliger Geräte-Schlüssel. Diese Daten werden nicht an den Server geschickt, außer beim Eintragen in eine Rangliste und bei der Einmal-Nachricht (siehe dort).</li>
         <li><b>Cookie „lbid“</b>: nur wenn du einen Ranglisten-Nickname festlegst. Es enthält denselben zufälligen Geräte-Schlüssel wie der lokale Speicher und stellt deinen Nickname wieder her, falls der Browser den lokalen Speicher löscht (Safari tut das nach einigen Tagen ohne Besuch). Für Ranglisten, Online-Spiele und die Online-Anzeige in der Verwaltung, für Skripte nicht lesbar, Laufzeit bis 400 Tage.</li>
         <li><b>Cookie „zugang“</b>: nur wenn du einen Zugangscode eingibst. Es enthält die gültigen Codes, damit die freigeschalteten Seiten und Dokumente sichtbar bleiben. Laufzeit 30 Tage; unter <a href="/freigegeben/">Freigegeben</a> kannst du es jederzeit löschen.</li>
         <li><b>Offline-Speicher</b>: Die App-Sammlungen legen ihre eigenen Dateien im Browser ab, damit sie auch ohne Verbindung laufen.</li>
@@ -95,6 +95,15 @@
       <p>Aus deinen Ranglisten-Einträgen und gewerteten Online-Partien errechnet der Server <b>Abzeichen</b>, zum Beispiel für 10 Siege oder einen ersten Platz. Gespeichert werden zu deinem Nickname das Abzeichen, der Tag (ohne Uhrzeit), an dem du es bekommen hast, und ob es dir schon angezeigt wurde. Dazu kommen zwei Zahlen: wie viele Online-Partien du gerade in Folge gewonnen hast und deine längste Serie. Abzeichen, die sich aus älteren Einträgen ergeben, hat der Server beim Start der Erfolge nachgetragen, ohne Tag. Grundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, die Spiele um Erfolge zu ergänzen). Dem kannst du widersprechen, dann lösche ich deine Abzeichen und Serien, und der Server vergibt dir keine neuen (er merkt sich dafür nur, dass du keine möchtest).</p>
       <p>Deine <b>Profilseite</b> zeigt Nickname, Abzeichen mit Tag, Ranglistenplätze mit Ergebnis und deine Online-Wertung. Zunächst siehst nur du sie, und ich sehe die Angaben in der Verwaltung. Öffentlich wird sie erst, wenn du zustimmst: Beim ersten neuen Abzeichen oder auf der Profilseite wirst du einmal gefragt, und in den Einstellungen gibt es dafür einen Schalter, der anfangs aus ist. Gespeichert wird deine Antwort (ja oder nein). Bei einem Ja können alle Besucher dein Profil sehen, und dein Name in den Ranglisten führt dorthin. Grundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit mit dem Schalter widerrufen, dann ist das Profil sofort nicht mehr öffentlich. Wann du zuletzt da warst, steht dort nicht.</p>
       <p>Abzeichen, Serien und deine Antwort bleiben, bis du die Löschung deines Nickname verlangst.</p>
+    </section>
+
+    <section class="board doc">
+      <h2>Einmal-Nachricht</h2>
+      <p>Mit der Einmal-Nachricht verschickst du einen Text oder eine Datei per Link, der sich nur einmal öffnen lässt. Dein Browser verschlüsselt den Inhalt und den Dateinamen, bevor er sie an den Server schickt. Der Schlüssel steht nur im Link hinter dem „#“. Diesen Teil schickt der Browser nicht an den Server, deshalb kann ich die Nachricht auf dem Server nicht lesen. Wer den Link hat (und das Passwort, falls du eins gesetzt hast), kann sie öffnen.</p>
+      <p>Gespeichert werden der verschlüsselte Inhalt, seine Größe, eine zufällige Kennung, wann die Nachricht erstellt wurde und wann sie abläuft, ob und wann sie geöffnet oder gelöscht wurde, die Zahl falscher Passwort-Eingaben und zwei Prüfsummen: eine, damit nur du sie vorzeitig löschen kannst, und eine zum Prüfen des Passworts. Nickname und IP-Adresse werden dazu nicht gespeichert. Alles liegt nur im Arbeitsspeicher, nie in der Datenbank oder in Sicherungen.</p>
+      <p>Der Inhalt wird gelöscht, sobald die Nachricht geöffnet wird, du sie löschst oder fünfmal ein falsches Passwort eingegeben wurde, bei einem Neustart des Servers sofort. Nach Ablauf der gewählten Zeit (eine Stunde oder ein Tag) lässt sie sich nicht mehr öffnen und wird beim nächsten Aufräumen gelöscht. Bis zum Ablauf bleiben die übrigen Angaben ohne den Inhalt stehen, damit du als Absender siehst, <b>ob und wann die Nachricht geöffnet wurde</b>.</p>
+      <p>Dein Browser merkt sich zu deinen verschickten Nachrichten die Kennung, den Lösch-Schlüssel, ob es Text oder eine Datei war, den Dateinamen, die Zeiten und den Stand, aber nicht den Link. Kennung und Lösch-Schlüssel schickt er an den Server, um den Stand abzufragen oder die Nachricht zu löschen. Einen Tag nach dem Ablauf entfernt die App den Eintrag, sobald du sie wieder öffnest.</p>
+      <p>Grundlage ist Art. 6 Abs. 1 lit. b DSGVO, weil du die Funktion selbst nutzt. Für Empfänger und Personen, um die es in einer Nachricht geht, ist es Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, Nachrichten vertraulich zu übermitteln und dem Absender zu zeigen, ob sie angekommen sind).</p>
     </section>
 
     <section class="board doc">
