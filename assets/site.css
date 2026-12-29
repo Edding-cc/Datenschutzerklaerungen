@@ -131,9 +131,20 @@ html.d-metro .page { max-width: 720px; }
 html.d-metro .sitebar { min-height: 44px; }
 html.d-metro .sitebar .back { font-size: 14px; text-transform: lowercase; }
 html.d-metro .sitebar .brand { font-family: "Segoe UI Light", "Segoe WP Light", "Segoe UI", sans-serif; font-weight: 200; font-size: 16px; letter-spacing: .02em; text-transform: lowercase; }
-/* Lange Titel laufen rechts aus dem Bild. Der Innenabstand links gleicht sich mit dem Außenabstand aus: So schneidet der Rand den ersten Buchstaben nicht an. */
+/* Der Innenabstand links gleicht sich mit dem Außenabstand aus: So schneidet der Rand den ersten Buchstaben nicht an. */
 html.d-metro .title { overflow: hidden; white-space: nowrap; margin-left: -12px; padding-left: 12px; }
 html.d-metro .title h1 { font-family: "Segoe UI Light", "Segoe WP Light", "Segoe UI Variable Display", "Segoe UI", sans-serif; font-weight: 200; font-size: 72px; line-height: .95; text-transform: lowercase; margin-left: -.05em; padding-bottom: .15em; }   /* unten Platz für g, j, p, q, y */
+/* Zu langer Titel: Laufschrift wie im Bus (design.js, laufschrift()). Am Handy läuft sie bis an den Bildschirmrand. */
+html.d-metro .title.laeuft { margin-left: -16px; padding-left: 16px; margin-right: -16px; padding-right: 16px; }
+html.d-metro .title.laeuft h1 { cursor: pointer; }
+.lauf { display: inline-block; }
+.lauf-t { display: inline-block; padding-right: 1.2em; }
+.lauf-t + .lauf-t { -webkit-user-select: none; -ms-user-select: none; user-select: none; }
+html.d-metro .title.haelt .lauf { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  html.d-metro .title { white-space: normal; }
+  html.d-metro .title h1 { font-size: 46px; line-height: 1.05; overflow-wrap: break-word; }
+}
 html.d-metro .title .sub { font-weight: 300; white-space: normal; }
 html.d-metro .errpage .title { white-space: normal; }
 html.d-metro .errpage .title h1 { font-size: 46px; line-height: 1.05; }
