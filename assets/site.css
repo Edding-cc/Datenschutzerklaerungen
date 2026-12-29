@@ -131,8 +131,9 @@ html.d-metro .page { max-width: 720px; }
 html.d-metro .sitebar { min-height: 44px; }
 html.d-metro .sitebar .back { font-size: 14px; text-transform: lowercase; }
 html.d-metro .sitebar .brand { font-family: "Segoe UI Light", "Segoe WP Light", "Segoe UI", sans-serif; font-weight: 200; font-size: 16px; letter-spacing: .02em; text-transform: lowercase; }
-html.d-metro .title { overflow: hidden; white-space: nowrap; }
-html.d-metro .title h1 { font-family: "Segoe UI Light", "Segoe WP Light", "Segoe UI Variable Display", "Segoe UI", sans-serif; font-weight: 200; font-size: 72px; line-height: .95; text-transform: lowercase; margin-left: -4px; }
+/* Lange Titel laufen rechts aus dem Bild. Der Innenabstand links gleicht sich mit dem Außenabstand aus: So schneidet der Rand den ersten Buchstaben nicht an. */
+html.d-metro .title { overflow: hidden; white-space: nowrap; margin-left: -12px; padding-left: 12px; }
+html.d-metro .title h1 { font-family: "Segoe UI Light", "Segoe WP Light", "Segoe UI Variable Display", "Segoe UI", sans-serif; font-weight: 200; font-size: 72px; line-height: .95; text-transform: lowercase; margin-left: -.05em; padding-bottom: .15em; }   /* unten Platz für g, j, p, q, y */
 html.d-metro .title .sub { font-weight: 300; white-space: normal; }
 html.d-metro .errpage .title { white-space: normal; }
 html.d-metro .errpage .title h1 { font-size: 46px; line-height: 1.05; }
