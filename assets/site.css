@@ -73,6 +73,8 @@ button:active, .btn:active, .ui-sw:active, .err-actions a:active, .more:active, 
 
 /* ---------- Eigene Seiten (Inhalt aus dem Editor) und Zugangscode ---------- */
 .userpage { overflow-x: auto; }
+/* Eigene Seiten nehmen die Akzentfarbe auch als Schrift: darum hier immer die lesbare Fassung */
+.userpage { --ui-ac: var(--ui-act); --ui-onac: var(--ui-onact); }
 .userpage h1 { font-size: 26px; margin: 8px 0 12px; }
 .userpage h2 { font-size: 21px; } .userpage h3 { font-size: 17px; }
 /* Eigene Seiten: so breit wie im Editor, damit „zentriert“ auf die ganze Kartenbreite wirkt (sonst nur innerhalb von 68ch) */
